@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink font-body;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  h1, h2, h3 {
+    @apply font-display font-bold text-violet-deep;
+  }
+  a {
+    color: inherit;
+  }
+  /* Visible keyboard focus everywhere — important for accessibility */
+  :focus-visible {
+    outline: 3px solid #443868;
+    outline-offset: 3px;
+  }
+  /* Respect reduced-motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Print (used for report card export as PDF via browser print dialog) */
+  @media print {
+    @page {
+      margin: 1.5cm;
+    }
+    body {
+      background: white !important;
+    }
+    .plain-card {
+      break-inside: avoid;
+      border-color: #444 !important; /* violet may print poorly on cheap printers — fall back to dark gray */
+    }
+    table {
+      break-inside: avoid;
+    }
+  }
+}
+
+@layer components {
+  .btn-solid {
+    @apply inline-block text-center bg-violet text-white font-bold py-4 px-5 rounded-md border-2 border-violet hover:bg-violet-deep hover:border-violet-deep transition-colors;
+  }
+  .btn-outline {
+    @apply inline-block text-center bg-white text-violet-deep font-bold py-4 px-5 rounded-md border-2 border-violet-deep hover:bg-violet-deep hover:text-white transition-colors;
+  }
+  .plain-card {
+    @apply bg-white border-2 border-violet rounded-lg p-5;
+  }
+  .eyebrow {
+    @apply inline-block text-sm font-bold uppercase tracking-wide text-violet-deep bg-cream py-1.5 px-3 rounded-full mb-4;
+  }
+  .page-section {
+    @apply px-5 py-10 md:px-10 md:py-14 max-w-5xl mx-auto;
+  }
+  .input {
+    @apply w-full text-lg border-2 border-violet rounded-md py-3 px-4 bg-white text-ink;
+  }
+}

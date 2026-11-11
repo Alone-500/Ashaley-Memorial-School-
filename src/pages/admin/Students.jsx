@@ -26,6 +26,9 @@ export default function Students() {
   const [form, setForm] = useState(emptyForm)
   const [error, setError] = useState('')
   const [expandedClasses, setExpandedClasses] = useState(new Set())
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null)
+  const [deleting, setDeleting] = useState(false)
+  const [notice, setNotice] = useState('')
 
   const canSeeFinance = profile?.role === 'principal' || profile?.role === 'accountant'
 
@@ -86,6 +89,18 @@ export default function Students() {
     }
 
     setShowForm(false)
+    loadStudents()
+  }
+
+  async function handleDelete(student) {
+    setDeleting(true)
+    setError('')
+    setNotice('')
+    const { error } = await supabase.rpc('delete_student', { p_student_id: student.id })
+    setDeleting(false)
+    setConfirmDeleteId(null)
+    if (error) { setError(error.message); return }
+    setNotice(`${student.full_name} was deleted.`)
     loadStudents()
   }
 
@@ -153,6 +168,7 @@ export default function Students() {
       )}
 
       {!showForm && error && <p className="text-red-700 font-bold mb-4">{error}</p>}
+      {notice && <p className="text-violet-deep font-bold mb-4">{notice}</p>}
       {students === null && <p>Loading…</p>}
       {students && students.length === 0 && (
         <p className="text-lg">
@@ -228,12 +244,47 @@ export default function Students() {
                             )}
                           </div>
                         </Link>
-                        <button
-                          onClick={(e) => { e.preventDefault(); startEdit(s) }}
-                          className="btn-outline whitespace-nowrap"
-                        >
-                          Edit
-                        </button>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={(e) => { e.preventDefault(); startEdit(s) }}
+                            className="btn-outline whitespace-nowrap"
+                          >
+                            Edit
+                          </button>
+                          {profile?.role === 'principal' && (
+                            <button
+                              onClick={() => { setError(''); setNotice(''); setConfirmDeleteId(s.id) }}
+                              className="btn-outline whitespace-nowrap text-red-700 border-red-700"
+                            >
+                              Delete
+                            </button>
+                          )}
+                        </div>
+
+                        {confirmDeleteId === s.id && (
+                          <div className="w-full border-2 border-red-700 rounded-lg p-4 space-y-3">
+                            <p className="font-bold">
+                              Delete {s.full_name}? This permanently removes their attendance, scores,
+                              report cards and invoices. It cannot be undone.
+                            </p>
+                            <div className="flex gap-3">
+                              <button
+                                onClick={() => handleDelete(s)}
+                                disabled={deleting}
+                                className="btn-solid bg-red-700 border-red-700"
+                              >
+                                {deleting ? 'Deleting…' : 'Yes, delete'}
+                              </button>
+                              <button
+                                onClick={() => setConfirmDeleteId(null)}
+                                disabled={deleting}
+                                className="btn-outline"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>

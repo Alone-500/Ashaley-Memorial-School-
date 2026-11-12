@@ -7,10 +7,10 @@ export default function Home() {
   return (
     <>
       <section className="overflow-hidden">
-        <div className="grid lg:grid-cols-[.95fr_1.05fr] lg:min-h-[620px]">
-          <div className="px-5 sm:px-8 lg:pl-[max(48px,calc((100vw-1180px)/2))] lg:pr-16 py-14 sm:py-20 flex flex-col items-start justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[.95fr_1.05fr] lg:min-h-[620px]">
+          <div className="sk-hero-copy min-w-0 flex flex-col items-start justify-center">
             <span className="sk-eyebrow">Creche to JHS 3 · Admissions Open</span>
-            <h1 className="mt-6 mb-6 font-serif font-medium text-[clamp(46px,7vw,86px)] leading-[1] tracking-[-0.06em] max-w-[670px]">
+            <h1 className="mt-6 mb-6 font-serif font-medium text-[clamp(42px,11vw,86px)] leading-[1] break-words tracking-[-0.06em] max-w-[670px]">
               {content.hero_title || 'With God We Can'}
             </h1>
             <p className="sk-lead max-w-[455px] m-0">

@@ -46,7 +46,7 @@ function ContactRow({ label, children }) {
   return (
     <div className="py-5 border-t border-[rgba(55,34,65,.15)] last:border-b md:flex md:justify-between md:gap-8">
       <div className="font-manrope font-extrabold text-[10px] uppercase tracking-[.16em] text-sk-mid mb-1.5 md:mb-0 md:pt-1.5">{label}</div>
-      <div className="text-[16px] md:text-right">{children}</div>
+      <div className="text-[16px] md:text-right min-w-0 break-words">{children}</div>
     </div>
   )
 }

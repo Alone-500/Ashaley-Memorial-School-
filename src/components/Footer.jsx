@@ -1,43 +1,40 @@
 import { Link } from 'react-router-dom'
 import { useSiteContent } from '../lib/useSiteContent'
-import { IconMapPin, IconPhone, IconMessage } from './icons'
 
 export default function Footer() {
   const { content } = useSiteContent(['contact_phone', 'contact_address', 'contact_whatsapp'])
 
   return (
-    <footer className="bg-violet-deep text-white px-5 py-10 text-base">
-      <div className="max-w-5xl mx-auto flex flex-col items-center text-center gap-4">
+    <footer className="bg-[#1c1125] text-[#d4c5db] text-center px-5 pt-14 pb-10">
+      <div className="container-sk flex flex-col items-center">
         <img
           src="/crest.png"
           alt="Ashaley Memorial School Complex crest"
-          className="w-14 h-14"
+          className="w-14 h-14 mb-4 object-contain"
         />
-        <Link to="/admin" className="font-display font-bold text-lg no-underline text-white">
+        <Link
+          to="/admin"
+          className="font-serif font-semibold text-[22px] mb-4 block no-underline text-white tracking-tight"
+        >
           Ashaley Memorial School Complex
         </Link>
-
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 text-white/85">
-          <span className="inline-flex items-center justify-center gap-2">
-            <IconMapPin className="w-4 h-4 shrink-0" />
-            {content.contact_address || 'A205 Mensah Road, Ashaiman'}
-          </span>
-          <span className="inline-flex items-center justify-center gap-2">
-            <IconPhone className="w-4 h-4 shrink-0" />
-            {content.contact_phone || '+233 54 696 0899'}
-          </span>
+        <div className="text-[14px] leading-[1.8] text-[#b6a6be]">
+          {content.contact_address || 'A205 Mensah Road, Ashaiman'}
+        </div>
+        <div className="mt-1 text-[14px] leading-[1.8] text-[#d4c5db]">
+          {content.contact_phone || '+233 54 696 0899'}
           {content.contact_whatsapp && (
-            <a
-              href={`https://wa.me/${content.contact_whatsapp}`}
-              className="inline-flex items-center justify-center gap-2 underline"
-            >
-              <IconMessage className="w-4 h-4 shrink-0" />
-              WhatsApp
-            </a>
+            <>
+              {' '}·{' '}
+              <a href={`https://wa.me/${content.contact_whatsapp}`} className="underline hover:text-white">
+                WhatsApp
+              </a>
+            </>
           )}
         </div>
-
-        <div className="eyebrow-light">"With God We Can"</div>
+        <div className="w-full mt-8 pt-6 border-t border-white/10 font-serif italic text-[18px] text-[#c3afce]">
+          "With God We Can"
+        </div>
       </div>
     </footer>
   )

@@ -6,6 +6,9 @@
   html {
     scroll-behavior: smooth;
   }
+  html, body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-white text-ink font-body;
     font-size: 18px;
@@ -96,6 +99,13 @@
     font-weight: 500;
     color: var(--sk-ink);
     letter-spacing: -0.03em;
+  }
+  .site { overflow-x: clip; max-width: 100%; }
+  .site img, .site iframe { max-width: 100%; }
+  .site .sk-hero-copy { padding: 56px 20px; }
+  @media (min-width: 640px) { .site .sk-hero-copy { padding: 80px 32px; } }
+  @media (min-width: 1024px) {
+    .site .sk-hero-copy { padding: 78px 64px 70px max(48px, calc((100vw - 1180px) / 2)); }
   }
   .site :focus-visible { outline: 3px solid #a576c1; outline-offset: 4px; }
   .site ::selection { background: #d8c2e6; color: var(--sk-dark); }

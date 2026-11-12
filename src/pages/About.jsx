@@ -20,38 +20,27 @@ export default function About() {
   const history = content.about_history || FALLBACK_HISTORY
 
   return (
-    <>
-      <section className="hero-banner" style={{ backgroundImage: 'url(/school-building.jpg)' }}>
-        <div className="hero-overlay" />
-        <div className="hero-content">
-          <span className="eyebrow-light">About</span>
-          <h1 className="text-3xl md:text-4xl text-white max-w-[18ch]">
-            About Ashaley Memorial School Complex
-          </h1>
-        </div>
-      </section>
+    <div className="container-sk sk-section">
+      <h1 className="sk-title !mt-0 mb-8 md:mb-10">About Us</h1>
 
-      <div className="page-section">
-        <h2 className="text-2xl mb-4">Our History</h2>
-        <div className="space-y-4 text-lg leading-relaxed max-w-[70ch]">
-          {history.split('\n\n').map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </div>
+      <img
+        src="/school-building.jpg"
+        alt="Ashaley Memorial School Complex building"
+        className="w-full aspect-[16/10] md:aspect-[16/8] object-cover mb-12"
+      />
 
-        {content.about_mission && (
-          <div className="plain-card mt-8 max-w-[70ch]">
-            <h2 className="text-xl mb-3">Our Mission</h2>
-            <p className="text-lg leading-relaxed">{content.about_mission}</p>
-          </div>
-        )}
-
-        <div className="mt-8 bg-violet-deep text-white rounded-2xl p-6 max-w-[70ch]">
-          <p className="text-xl font-display font-bold text-center">
-            "With God We Can"
-          </p>
-        </div>
+      <h2 className="text-[clamp(28px,3vw,40px)] mb-5">Our History</h2>
+      <div className="space-y-4 text-[15px] leading-[1.85] text-sk-soft max-w-[75ch]">
+        {history.split('\n\n').map((para, i) => (
+          <p key={i}>{para}</p>
+        ))}
       </div>
-    </>
+
+      <div className="mt-12 bg-sk-lilac px-6 py-10 md:py-14 text-center">
+        <p className="font-serif italic font-normal text-[clamp(26px,3vw,40px)] leading-[1.4] tracking-[-0.03em] text-sk-ink m-0">
+          "With God We Can"
+        </p>
+      </div>
+    </div>
   )
 }

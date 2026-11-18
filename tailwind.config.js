@@ -14,7 +14,6 @@ export default {
         'sk-dark': '#291439',
         'sk-mid': '#694282',
         'sk-lilac': '#e7dced',
-        'sk-cream': '#f8f5ec',
       },
       fontFamily: {
         display: ['Lora', 'serif'],

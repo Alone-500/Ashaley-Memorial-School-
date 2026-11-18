@@ -61,7 +61,7 @@ export default function Admissions() {
   if (status === 'success') {
     return (
       <div className="container-sk sk-section text-center">
-        <h1 className="sk-title !mt-0 mb-5">Application Received</h1>
+        <h2 className="sk-title !mt-0 mb-5">Application Received</h2>
         <p className="sk-lead max-w-[50ch] mx-auto">
           Thank you — the school office has received your application and will contact you soon.
         </p>
@@ -71,7 +71,7 @@ export default function Admissions() {
 
   return (
     <div className="container-sk sk-section">
-      <h1 className="sk-title !mt-0 mb-8 md:mb-10">Admissions</h1>
+      <h2 className="sk-title !mt-0 mb-8 md:mb-10">Admissions</h2>
 
       {!mode && (
         <>
@@ -97,7 +97,7 @@ export default function Admissions() {
           <button type="button" className="sk-textlink" onClick={() => setMode(null)}>
             ← Back
           </button>
-          <h2 className="text-[clamp(28px,3vw,40px)]">Student Admission Form</h2>
+          <h3 className="text-[clamp(28px,3vw,40px)]">Student Admission Form</h3>
 
           <Field label="Child's Full Name" required>
             <input required className="sk-input" value={studentForm.child_name}
@@ -150,7 +150,7 @@ export default function Admissions() {
           <button type="button" className="sk-textlink" onClick={() => setMode(null)}>
             ← Back
           </button>
-          <h2 className="text-[clamp(28px,3vw,40px)]">Staff Application Form</h2>
+          <h3 className="text-[clamp(28px,3vw,40px)]">Staff Application Form</h3>
 
           <Field label="Full Name" required>
             <input required className="sk-input" value={staffForm.full_name}

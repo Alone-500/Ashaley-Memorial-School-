@@ -11,7 +11,7 @@ export default function Academics() {
 
   return (
     <div className="container-sk sk-section">
-      <h1 className="sk-title !mt-0 mb-8 md:mb-10">Academics</h1>
+      <h2 className="sk-title !mt-0 mb-8 md:mb-10">Academics</h2>
 
       <p className="sk-lead mb-10 max-w-[65ch]">
         {content.academics_overview ||

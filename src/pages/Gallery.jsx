@@ -19,7 +19,7 @@ export default function Gallery() {
 
   return (
     <div className="container-sk sk-section">
-      <h1 className="sk-title !mt-0 mb-8 md:mb-10">Gallery</h1>
+      <h2 className="sk-title !mt-0 mb-8 md:mb-10">Gallery</h2>
 
       {error && <StateMessage type="error">Couldn't load the gallery right now: {error}</StateMessage>}
       {!error && media === null && <StateMessage type="loading">Loading photos…</StateMessage>}
@@ -29,7 +29,7 @@ export default function Gallery() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
         {media?.map((item) => (
-          <figure key={item.id} className="group m-0 overflow-hidden bg-white border border-[rgba(74,37,105,.1)] rounded-2xl md:rounded-3xl shadow-[0_10px_36px_rgba(74,37,105,.1)]">
+          <figure key={item.id} className="group m-0 overflow-hidden bg-white border border-[rgba(81,40,152,.1)] rounded-2xl md:rounded-3xl shadow-[0_10px_36px_rgba(81,40,152,.1)]">
             <img src={item.media_url} alt={item.caption || ''} className="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-105" />
             {item.caption && (
               <figcaption className="text-[13px] p-3 text-sk-soft">{item.caption}</figcaption>

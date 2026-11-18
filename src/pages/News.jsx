@@ -19,7 +19,7 @@ export default function News() {
 
   return (
     <div className="container-sk sk-section">
-      <h1 className="sk-title !mt-0 mb-8 md:mb-10">News</h1>
+      <h2 className="sk-title !mt-0 mb-8 md:mb-10">News</h2>
 
       {error && <StateMessage type="error">Couldn't load news right now: {error}</StateMessage>}
       {!error && posts === null && <StateMessage type="loading">Loading news…</StateMessage>}

@@ -203,84 +203,72 @@
 }
 
 /* ------------------------------------------------------------------
-   Edge semicircles (main site only).
-   One soft semicircle is in view at a time, alternating right / left as you
-   scroll; the pattern repeats to the end of the page and scrolls with it.
-   Inside each one, a wave of purple grows out from the edge and "eats" the
-   gold, then fades to reveal orange, and then eats the orange, on a loop.
+   Edge semicircles (main site only) - see components/EdgeGlow.jsx
+   Each semicircle has a gold layer, an orange layer and a purple layer.
+   A wave of purple grows out from the screen edge and eats the gold, then
+   fades away to reveal orange, then eats the orange, then fades to reveal
+   gold again, on an 18s loop. Only transform and opacity are animated.
    ------------------------------------------------------------------ */
-@property --sk-base { syntax: '<color>';      inherits: true; initial-value: #F4C95A; }
-@property --sk-w    { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
-@property --sk-po   { syntax: '<number>';     inherits: true; initial-value: 1; }
-
-.site::before {
-  content: "";
+.edge-glow {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  /* radius: smaller on phones, capped by screen height so only one is in view */
-  --sk-blob: min(clamp(210px, 58vw, 520px), 46vh);
-  background-repeat: repeat-y;
-  background-size: 100% max(300vh, 1800px);   /* tile = right blob at 40%, left blob at 90% */
-  /* fallback (no animated colours): still purple semicircles, alternating */
-  background-image:
-    radial-gradient(circle var(--sk-blob) at 100% 40%, rgba(123, 65, 224, .42) 0%, rgba(123, 65, 224, .16) 45%, transparent 66%),
-    radial-gradient(circle var(--sk-blob) at 0% 90%, rgba(123, 65, 224, .42) 0%, rgba(123, 65, 224, .16) 45%, transparent 66%);
+  z-index: -1;
 }
-
-@supports (color: color-mix(in srgb, red 50%, transparent)) {
-  .site::before {
-    background-image:
-      /* purple wave: same shape as the base, scaled by --sk-w (0% -> 100%) */
-      radial-gradient(circle var(--sk-blob) at 100% 40%,
-        rgba(123, 65, 224, calc(.78 * var(--sk-po))) 0%,
-        rgba(123, 65, 224, calc(.62 * var(--sk-po))) calc(var(--sk-w) * .34),
-        rgba(123, 65, 224, calc(.22 * var(--sk-po))) calc(var(--sk-w) * .56),
-        rgba(123, 65, 224, 0) calc(var(--sk-w) * .66)),
-      radial-gradient(circle var(--sk-blob) at 0% 90%,
-        rgba(123, 65, 224, calc(.78 * var(--sk-po))) 0%,
-        rgba(123, 65, 224, calc(.62 * var(--sk-po))) calc(var(--sk-w) * .34),
-        rgba(123, 65, 224, calc(.22 * var(--sk-po))) calc(var(--sk-w) * .56),
-        rgba(123, 65, 224, 0) calc(var(--sk-w) * .66)),
-      /* base semicircle: gold / orange */
-      radial-gradient(circle var(--sk-blob) at 100% 40%,
-        color-mix(in srgb, var(--sk-base) 62%, transparent) 0%,
-        color-mix(in srgb, var(--sk-base) 52%, transparent) 34%,
-        color-mix(in srgb, var(--sk-base) 20%, transparent) 56%, transparent 66%),
-      radial-gradient(circle var(--sk-blob) at 0% 90%,
-        color-mix(in srgb, var(--sk-base) 62%, transparent) 0%,
-        color-mix(in srgb, var(--sk-base) 52%, transparent) 34%,
-        color-mix(in srgb, var(--sk-base) 20%, transparent) 56%, transparent 66%);
-    animation: sk-wave 18s ease-in-out infinite;
-  }
+.edge-glow__blob {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  margin-top: calc(var(--d) / -2);   /* centre the circle on its "top" position */
 }
-
-@keyframes sk-wave {
-  /* gold showing */
-  0%, 5%   { --sk-base: #F4C95A; --sk-w: 0%;   --sk-po: 1; }
-  /* purple wave grows out and eats the gold */
-  38%      { --sk-base: #F4C95A; --sk-w: 100%; --sk-po: 1; }
-  /* swap the base to orange while purple covers it */
-  44%      { --sk-base: #FF9A4D; --sk-w: 100%; --sk-po: 1; }
-  /* purple fades away, revealing orange */
-  52%      { --sk-base: #FF9A4D; --sk-w: 100%; --sk-po: 0; }
-  52.01%   { --sk-base: #FF9A4D; --sk-w: 0%;   --sk-po: 0; }
-  56%      { --sk-base: #FF9A4D; --sk-w: 0%;   --sk-po: 1; }
-  /* purple wave grows out and eats the orange */
-  88%      { --sk-base: #FF9A4D; --sk-w: 100%; --sk-po: 1; }
-  /* swap the base back to gold while purple covers it */
-  94%      { --sk-base: #F4C95A; --sk-w: 100%; --sk-po: 1; }
-  /* purple fades away, revealing gold, and the loop restarts */
-  100%     { --sk-base: #F4C95A; --sk-w: 100%; --sk-po: 0; }
+.edge-glow__blob.is-right { right: calc(var(--d) / -2); }   /* circle centre sits on the screen edge, */
+.edge-glow__blob.is-left  { left:  calc(var(--d) / -2); }   /* so only a semicircle is visible        */
+.eg-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  will-change: transform, opacity;
 }
-
+.eg-gold {
+  background: radial-gradient(circle closest-side,
+    rgba(244, 201, 90, .62) 0%, rgba(244, 201, 90, .52) 50%,
+    rgba(244, 201, 90, .20) 82%, rgba(244, 201, 90, 0) 100%);
+}
+.eg-orange {
+  background: radial-gradient(circle closest-side,
+    rgba(255, 154, 77, .62) 0%, rgba(255, 154, 77, .52) 50%,
+    rgba(255, 154, 77, .20) 82%, rgba(255, 154, 77, 0) 100%);
+  opacity: 0;
+  animation: eg-orange 18s ease-in-out infinite;
+}
+.eg-purple {
+  background: radial-gradient(circle closest-side,
+    rgba(123, 65, 224, .80) 0%, rgba(123, 65, 224, .68) 50%,
+    rgba(123, 65, 224, .30) 82%, rgba(123, 65, 224, 0) 100%);
+  transform: scale(0);
+  animation: eg-purple 18s ease-in-out infinite;
+}
+@keyframes eg-purple {
+  0%, 5%  { transform: scale(0); opacity: 1; }   /* gold showing */
+  38%     { transform: scale(1); opacity: 1; }   /* purple wave has eaten the gold */
+  44%     { transform: scale(1); opacity: 1; }
+  52%     { transform: scale(1); opacity: 0; }   /* purple fades, orange revealed */
+  52.01%  { transform: scale(0); opacity: 0; }
+  56%     { transform: scale(0); opacity: 1; }
+  88%     { transform: scale(1); opacity: 1; }   /* purple wave has eaten the orange */
+  94%     { transform: scale(1); opacity: 1; }
+  100%    { transform: scale(1); opacity: 0; }   /* purple fades, gold revealed */
+}
+@keyframes eg-orange {
+  0%, 38% { opacity: 0; }
+  44%, 88% { opacity: 1; }                       /* swapped in while purple covers it */
+  94%, 100% { opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .site::before { animation: none !important; }
+  .edge-glow .eg-layer { animation: none !important; }
+  .edge-glow .eg-purple { transform: scale(1); }
 }
 @media print {
-  .site::before { display: none !important; }
+  .edge-glow { display: none !important; }
 }

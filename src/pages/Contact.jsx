@@ -9,7 +9,7 @@ export default function Contact() {
     <div className="container-sk sk-section">
       <h1 className="sk-title !mt-0 mb-8 md:mb-10">Contact Us</h1>
 
-      <div className="sk-card !p-0 max-w-xl bg-sk-cream border-0">
+      <div className="sk-card max-w-xl !py-2 !px-6 md:!px-8">
         <ContactRow label="Address">
           {content.contact_address || 'A205 Mensah Road, Ashaiman, Greater Accra'}
         </ContactRow>
@@ -30,7 +30,7 @@ export default function Contact() {
         </ContactRow>
       </div>
 
-      <div className="mt-10 bg-white border border-[rgba(55,34,65,.15)] p-2">
+      <div className="mt-10 bg-white border border-[rgba(74,37,105,.1)] rounded-3xl overflow-hidden shadow-[0_10px_36px_rgba(74,37,105,.1)]">
         <iframe
           title="School location"
           className="w-full aspect-[4/3] md:aspect-video border-0 block"
@@ -44,7 +44,7 @@ export default function Contact() {
 
 function ContactRow({ label, children }) {
   return (
-    <div className="py-5 border-t border-[rgba(55,34,65,.15)] last:border-b md:flex md:justify-between md:gap-8">
+    <div className="py-5 border-t border-[rgba(74,37,105,.12)] first:border-t-0 md:flex md:justify-between md:gap-8">
       <div className="font-manrope font-extrabold text-[10px] uppercase tracking-[.16em] text-sk-mid mb-1.5 md:mb-0 md:pt-1.5">{label}</div>
       <div className="text-[16px] md:text-right min-w-0 break-words">{children}</div>
     </div>

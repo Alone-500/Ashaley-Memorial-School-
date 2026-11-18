@@ -27,11 +27,11 @@ export default function News() {
         <StateMessage type="empty">No news posted yet — check back soon.</StateMessage>
       )}
 
-      <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         {posts?.map((post) => (
-          <article key={post.id} className="border-b border-[rgba(55,34,65,.15)] pb-8">
+          <article key={post.id} className="sk-card !p-4 sm:!p-5 overflow-hidden">
             {post.cover_image_url && (
-              <img src={post.cover_image_url} alt="" className="mb-5 w-full aspect-video object-cover" />
+              <img src={post.cover_image_url} alt="" className="mb-5 w-full aspect-video object-cover rounded-2xl" />
             )}
             <p className="font-manrope font-extrabold text-[10px] uppercase tracking-[.16em] text-sk-mid mb-2 mt-0">
               {new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}

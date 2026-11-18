@@ -27,10 +27,10 @@ export default function Events() {
         <StateMessage type="empty">No upcoming events yet — check back soon.</StateMessage>
       )}
 
-      <div className="border-t border-[rgba(55,34,65,.15)]">
+      <div className="space-y-5">
         {events?.map((ev) => (
-          <div key={ev.id} className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 py-7 border-b border-[rgba(55,34,65,.15)]">
-            <div className="bg-sk-purple text-white px-4 py-4 text-center min-w-[96px] self-start">
+          <div key={ev.id} className="sk-card flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+            <div className="sk-gradient-panel rounded-2xl px-4 py-4 text-center min-w-[96px] self-start">
               <div className="font-serif text-[34px] leading-none">
                 {new Date(ev.event_date).getDate()}
               </div>

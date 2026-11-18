@@ -6,35 +6,32 @@ export default function Home() {
 
   return (
     <>
-      <section className="overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-[.95fr_1.05fr] lg:min-h-[620px]">
-          <div className="sk-hero-copy min-w-0 flex flex-col items-start justify-center">
-            <span className="sk-eyebrow">Creche to JHS 3 · Admissions Open</span>
-            <h1 className="mt-6 mb-6 font-serif font-medium text-[clamp(42px,11vw,86px)] leading-[1] break-words tracking-[-0.06em] max-w-[670px]">
-              {content.hero_title || 'With God We Can'}
-            </h1>
-            <p className="sk-lead max-w-[455px] m-0">
-              {content.hero_subtitle ||
-                'Since 2010, nurturing young learners in Ashaiman with quality education, strong values, and a caring community.'}
-            </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-8 w-full sm:w-auto">
-              <Link to="/admissions" className="sk-btn">Apply for Admission <span aria-hidden="true">→</span></Link>
-              <Link to="/contact" className="sk-btn sk-btn-outline">Visit the School</Link>
-            </div>
-          </div>
+      <section className="relative overflow-hidden rounded-b-[32px] md:rounded-b-[56px] bg-sk-dark">
+        <img
+          src={content.hero_photo_url || '/school-building.jpg'}
+          alt="Ashaley Memorial School Complex building"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(41,20,57,.93)_0%,rgba(74,37,105,.80)_48%,rgba(74,37,105,.28)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgba(41,20,57,.55)] to-transparent" />
 
-          <div className="relative min-h-[320px] sm:min-h-[440px] lg:min-h-[620px] bg-[#75657b]">
-            <img
-              src={content.hero_photo_url || '/school-building.jpg'}
-              alt="Ashaley Memorial School Complex building"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[rgba(26,13,33,.05)] from-40% to-[rgba(26,13,33,.45)]" />
+        <div className="container-sk relative min-h-[560px] sm:min-h-[620px] lg:min-h-[700px] py-20 sm:py-24 flex flex-col items-start justify-center">
+          <span className="sk-eyebrow sk-eyebrow-light">Creche to JHS 3 · Admissions Open</span>
+          <h1 className="mt-6 mb-6 font-serif font-medium text-white text-[clamp(42px,11vw,92px)] leading-[1] break-words tracking-[-0.06em] max-w-[760px]">
+            {content.hero_title || 'With God We Can'}
+          </h1>
+          <p className="max-w-[500px] m-0 text-[16px] sm:text-[18px] leading-[1.8] text-white/85">
+            {content.hero_subtitle ||
+              'Since 2010, nurturing young learners in Ashaiman with quality education, strong values, and a caring community.'}
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-9 w-full sm:w-auto">
+            <Link to="/admissions" className="sk-btn sk-btn-light">Apply for Admission <span aria-hidden="true">→</span></Link>
+            <Link to="/contact" className="sk-btn sk-btn-ghost">Visit the School</Link>
           </div>
         </div>
       </section>
 
-      <section className="sk-section">
+      <section className="sk-section sk-tint">
         <div className="container-sk">
           <div className="mb-10 md:mb-12">
             <h2 className="sk-title !mt-0">Find what you need</h2>

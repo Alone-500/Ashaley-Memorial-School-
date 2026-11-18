@@ -18,9 +18,9 @@ export default function Academics() {
           'Ashaley Memorial School Complex offers a full academic journey from Creche through Junior High School (JHS 3), preparing learners for the Basic Education Certificate Examination (BECE) and beyond.'}
       </p>
 
-      <div className="border-t border-[rgba(55,34,65,.15)]">
+      <div className="space-y-5">
         {LEVELS.map((level) => (
-          <div key={level.group} className="py-8 border-b border-[rgba(55,34,65,.15)] md:grid md:grid-cols-[.8fr_1.2fr] md:gap-10">
+          <div key={level.group} className="sk-card md:grid md:grid-cols-[.8fr_1.2fr] md:gap-10 md:items-center">
             <h2 className="text-[26px] mb-4 md:mb-0">{level.group}</h2>
             <div className="flex flex-wrap gap-2.5">
               {level.classes.map((c) => (

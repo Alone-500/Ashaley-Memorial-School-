@@ -26,7 +26,7 @@ export default function About() {
       <img
         src="/school-building.jpg"
         alt="Ashaley Memorial School Complex building"
-        className="w-full aspect-[16/10] md:aspect-[16/8] object-cover mb-12"
+        className="w-full aspect-[16/10] md:aspect-[16/8] object-cover mb-12 rounded-3xl shadow-[0_18px_50px_rgba(74,37,105,.18)]"
       />
 
       <h2 className="text-[clamp(28px,3vw,40px)] mb-5">Our History</h2>
@@ -36,8 +36,8 @@ export default function About() {
         ))}
       </div>
 
-      <div className="mt-12 bg-sk-lilac px-6 py-10 md:py-14 text-center">
-        <p className="font-serif italic font-normal text-[clamp(26px,3vw,40px)] leading-[1.4] tracking-[-0.03em] text-sk-ink m-0">
+      <div className="mt-12 sk-gradient-panel rounded-3xl px-6 py-10 md:py-14 text-center shadow-[0_18px_50px_rgba(74,37,105,.25)]">
+        <p className="font-serif italic font-normal text-[clamp(26px,3vw,40px)] leading-[1.4] tracking-[-0.03em] text-white m-0">
           "With God We Can"
         </p>
       </div>

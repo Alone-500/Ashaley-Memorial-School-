@@ -95,11 +95,9 @@
     --sk-gold: #F4C95A;
     --sk-gray: #EEF0F5;
     --sk-line: rgba(81, 40, 152, 0.15);
-    background:
-      radial-gradient(900px 520px at 100% 0%, rgba(123, 65, 224, .14), transparent 62%),
-      radial-gradient(760px 520px at 0% 38%, rgba(231, 220, 237, .55), transparent 62%),
-      #fff;
-    background-repeat: no-repeat;
+    position: relative;
+    isolation: isolate;
+    background: #fff;
     color: var(--sk-ink);
     font-family: 'DM Sans', sans-serif;
     font-size: 16px;
@@ -115,46 +113,6 @@
   .site { overflow-x: clip; max-width: 100%; }
   .site img, .site iframe { max-width: 100%; }
 
-  /* ---- Flowing gradient: bands sweep diagonally from bottom-right to top-left, forever.
-     The tile is 400px; a 135deg gradient with a 282.84px period (400 / sqrt 2) repeats
-     exactly every 400px on both axes, so translating by (-400px, -400px) loops seamlessly. */
-  .site { position: relative; isolation: isolate; }
-  .site::before, .site .sk-sweep::before {
-    content: ""; pointer-events: none;
-    top: 0; left: 0;
-    background-size: 400px 400px;
-    animation: sk-sweep 22s linear infinite;
-    will-change: transform;
-  }
-  .site::before {
-    position: fixed; z-index: -1;
-    width: calc(100vw + 400px); height: calc(100vh + 400px);
-    background-image: repeating-linear-gradient(135deg,
-      rgba(123, 65, 224, 0) 0px,
-      rgba(123, 65, 224, .10) 70.7px,
-      rgba(81, 40, 152, .07) 141.4px,
-      rgba(227, 216, 246, .45) 212.1px,
-      rgba(123, 65, 224, 0) 282.84px);
-  }
-  .site .sk-sweep { overflow: hidden; isolation: isolate; }
-  .site .sk-sweep::before {
-    position: absolute; z-index: 0;
-    width: calc(100% + 400px); height: calc(100% + 400px);
-    background-image: repeating-linear-gradient(135deg,
-      rgba(255, 255, 255, 0) 0px,
-      rgba(255, 255, 255, .13) 100px,
-      rgba(244, 201, 90, .05) 190px,
-      rgba(255, 255, 255, 0) 282.84px);
-    animation-duration: 16s;
-  }
-  .site .sk-sweep > * { position: relative; z-index: 1; }
-  @keyframes sk-sweep {
-    from { transform: translate3d(0, 0, 0); }
-    to   { transform: translate3d(-400px, -400px, 0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .site::before, .site .sk-sweep::before { animation: none !important; }
-  }
   .site :focus-visible { outline: 3px solid #0A7577; outline-offset: 4px; }
   .site ::selection { background: #cfe9ea; color: var(--sk-dark); }
 
@@ -224,12 +182,12 @@
   }
 
   /* soft purple wash for alternating sections */
-  .site .sk-tint { background: linear-gradient(180deg, rgba(243, 238, 252, 0) 0%, #F3EEFC 45%, rgba(243, 238, 252, 0) 100%); }
+  .site .sk-tint { background: linear-gradient(180deg, rgba(243, 238, 252, 0) 0%, rgba(243, 238, 252, .5) 50%, rgba(243, 238, 252, 0) 100%); }
   .site .sk-gradient-panel { background: linear-gradient(135deg, #7B41E0 0%, #512898 50%, #152458 100%); color: #fff; }
 }
 
 /* ------------------------------------------------------------------
-   Admin panel skin: white, purple gradients, same diagonal flow
+   Admin panel skin: white with soft, static purple gradients (no animation)
    ------------------------------------------------------------------ */
 .admin-skin {
   position: relative;
@@ -240,33 +198,59 @@
     #fff;
   background-repeat: no-repeat;
 }
-.admin-skin::before {
+@media print {
+  .admin-skin { background: #fff; }
+}
+
+/* ------------------------------------------------------------------
+   Edge semicircles: soft glowing half-circles on the left and right edges
+   that slowly shift between purple, faint gold and orange. They are part of
+   the page (not fixed), so they scroll with it, and the pattern repeats
+   down the whole height of the page.
+   ------------------------------------------------------------------ */
+@property --sk-c1 { syntax: '<color>'; inherits: true; initial-value: #7B41E0; }
+@property --sk-c2 { syntax: '<color>'; inherits: true; initial-value: #F4C95A; }
+
+.site::before {
   content: "";
-  pointer-events: none;
-  position: fixed;
-  z-index: -1;
+  position: absolute;
   top: 0;
   left: 0;
-  width: calc(100vw + 400px);
-  height: calc(100vh + 400px);
-  background-size: 400px 400px;
-  background-image: repeating-linear-gradient(135deg,
-    rgba(123, 65, 224, 0) 0px,
-    rgba(123, 65, 224, .09) 70.7px,
-    rgba(81, 40, 152, .06) 141.4px,
-    rgba(227, 216, 246, .4) 212.1px,
-    rgba(123, 65, 224, 0) 282.84px);
-  animation: sk-sweep 26s linear infinite;
-  will-change: transform;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  --sk-blob: clamp(210px, 58vw, 560px);               /* radius: smaller on phones */
+  background-repeat: repeat-y;
+  background-size: 100% clamp(940px, 115vw, 1500px);   /* one pattern tile, repeated to the page end */
+  /* fallback: static purple glows where colour animation isn't supported */
+  background-image:
+    radial-gradient(circle var(--sk-blob) at 100% 14%, rgba(123, 65, 224, .42) 0%, rgba(123, 65, 224, .16) 45%, transparent 72%),
+    radial-gradient(circle var(--sk-blob) at 0% 58%, rgba(123, 65, 224, .30) 0%, rgba(123, 65, 224, .10) 45%, transparent 72%);
 }
-@keyframes sk-sweep {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-400px, -400px, 0); }
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .site::before {
+    background-image:
+      radial-gradient(circle var(--sk-blob) at 100% 14%,
+        color-mix(in srgb, var(--sk-c1) 62%, transparent) 0%,
+        color-mix(in srgb, var(--sk-c1) 26%, transparent) 46%, transparent 74%),
+      radial-gradient(circle var(--sk-blob) at 0% 58%,
+        color-mix(in srgb, var(--sk-c2) 58%, transparent) 0%,
+        color-mix(in srgb, var(--sk-c2) 24%, transparent) 46%, transparent 74%),
+      radial-gradient(circle calc(var(--sk-blob) * .7) at 100% 90%,
+        color-mix(in srgb, var(--sk-c2) 45%, transparent) 0%,
+        color-mix(in srgb, var(--sk-c2) 18%, transparent) 46%, transparent 74%);
+    animation: sk-colors 18s ease-in-out infinite;
+  }
+}
+@keyframes sk-colors {
+  0%, 100% { --sk-c1: #7B41E0; --sk-c2: #F4C95A; }  /* purple      / faint gold */
+  33%      { --sk-c1: #F4C95A; --sk-c2: #FF9A4D; }  /* faint gold  / orange */
+  66%      { --sk-c1: #FF9A4D; --sk-c2: #7B41E0; }  /* orange      / purple */
 }
 @media (prefers-reduced-motion: reduce) {
-  .admin-skin::before { animation: none !important; }
+  .site::before { animation: none !important; }
 }
 @media print {
-  .admin-skin::before { display: none; }
-  .admin-skin { background: #fff; }
+  .site::before { display: none !important; }
 }

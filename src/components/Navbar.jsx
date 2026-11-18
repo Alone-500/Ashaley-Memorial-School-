@@ -44,7 +44,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-sk-cream border-b border-[rgba(55,34,65,.15)]">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-none border-b border-[rgba(74,37,105,.12)] shadow-[0_4px_24px_rgba(74,37,105,.06)]">
         <nav className="container-sk min-h-[74px] lg:min-h-[86px] flex items-center justify-between gap-4">
           {brand(false)}
 
@@ -69,7 +69,7 @@ export default function Navbar() {
 
           {/* Mobile / tablet menu toggle */}
           <button
-            className="lg:hidden shrink-0 w-11 h-11 inline-flex items-center justify-center border border-[rgba(55,34,65,.15)] text-sk-purple"
+            className="lg:hidden shrink-0 w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#dccbe8] bg-white text-sk-purple"
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -88,13 +88,14 @@ export default function Navbar() {
       {open && (
         <div
           id="mobile-menu"
-          className="lg:hidden fixed inset-0 z-[60] bg-sk-dark overflow-y-auto overflow-x-hidden"
+          className="lg:hidden fixed inset-0 z-[60] overflow-y-auto overflow-x-hidden"
+          style={{ background: "linear-gradient(160deg,#4a2569 0%,#291439 70%)" }}
         >
           <div className="container-sk pt-5 pb-10">
             <div className="flex items-center justify-between gap-4 min-h-[54px]">
               {brand(true)}
               <button
-                className="shrink-0 w-11 h-11 inline-flex items-center justify-center border border-white/30 text-white"
+                className="shrink-0 w-11 h-11 inline-flex items-center justify-center rounded-full border border-white/30 text-white"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
               >

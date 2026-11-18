@@ -5,12 +5,12 @@ export default function Footer() {
   const { content } = useSiteContent(['contact_phone', 'contact_address', 'contact_whatsapp'])
 
   return (
-    <footer className="bg-[#1c1125] text-[#d4c5db] text-center px-5 pt-14 pb-10">
+    <footer className="text-[#d4c5db] text-center px-5 pt-14 pb-10 rounded-t-[32px] md:rounded-t-[56px] bg-gradient-to-br from-[#4a2569] via-[#35194a] to-[#1c1125]">
       <div className="container-sk flex flex-col items-center">
         <img
           src="/crest.png"
           alt="Ashaley Memorial School Complex crest"
-          className="w-14 h-14 mb-4 object-contain"
+          className="w-14 h-14 mb-4 object-contain rounded-xl bg-white p-1"
         />
         <Link
           to="/admin"

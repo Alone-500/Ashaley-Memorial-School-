@@ -1,19 +1,27 @@
-import { NavLink } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 
+// One-page site: every link scrolls to its section on the home page.
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/academics', label: 'Academics' },
-  { to: '/admissions', label: 'Admissions' },
-  { to: '/news', label: 'News' },
-  { to: '/events', label: 'Events' },
-  { to: '/gallery', label: 'Gallery' },
-  { to: '/contact', label: 'Contact' },
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'academics', label: 'Academics' },
+  { id: 'admissions', label: 'Admissions' },
+  { id: 'news', label: 'News' },
+  { id: 'events', label: 'Events' },
+  { id: 'gallery', label: 'Gallery' },
+  { id: 'contact', label: 'Contact' },
 ]
+
+export function goToSection(id) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  window.history.replaceState(null, '', id === 'home' ? '/' : `/#${id}`)
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('home')
 
   // Lock page scroll while the full-screen mobile menu is open
   useEffect(() => {
@@ -21,16 +29,40 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [open])
 
+  // Highlight the section currently under the header
+  useEffect(() => {
+    function onScroll() {
+      let current = 'home'
+      for (const { id } of links) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 160) current = id
+      }
+      setActive(current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  function handleNav(e, id) {
+    e.preventDefault()
+    setOpen(false)
+    // wait a tick so the body scroll-lock is released before scrolling
+    setTimeout(() => goToSection(id), 30)
+  }
+
   const brand = (light) => (
-    <NavLink
-      to="/"
+    <a
+      href="/"
       className="flex items-center gap-3 no-underline min-w-0"
-      onClick={() => setOpen(false)}
+      onClick={(e) => handleNav(e, 'home')}
     >
       <img
         src="/crest.png"
         alt="Ashaley Memorial School Complex crest"
-        className="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0"
+        className={`h-12 w-auto sm:h-14 lg:h-16 object-contain shrink-0 ${
+          light ? '[filter:drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_0_1.5px_#fff)]' : ''
+        }`}
       />
       <span
         className={`font-serif font-semibold text-[16px] sm:text-[19px] leading-[1.15] tracking-tight min-w-0 ${
@@ -39,37 +71,37 @@ export default function Navbar() {
       >
         Ashaley Memorial<br /> School Complex
       </span>
-    </NavLink>
+    </a>
   )
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-none border-b border-[rgba(74,37,105,.12)] shadow-[0_4px_24px_rgba(74,37,105,.06)]">
-        <nav className="container-sk min-h-[74px] lg:min-h-[86px] flex items-center justify-between gap-4">
+      {/* Semi-transparent, taller header */}
+      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-[rgba(81,40,152,.12)] shadow-[0_4px_24px_rgba(81,40,152,.06)]">
+        <nav className="container-sk min-h-[104px] lg:min-h-[120px] flex items-center justify-between gap-4">
           {brand(false)}
 
           {/* Desktop links */}
           <div className="hidden lg:flex items-center gap-7 xl:gap-9">
             {links.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  `font-manrope text-[13px] font-bold no-underline py-2 border-b-2 transition-colors ${
-                    isActive
-                      ? 'text-sk-purple border-sk-purple'
-                      : 'text-sk-ink border-transparent hover:text-sk-mid'
-                  }`
-                }
+              <a
+                key={link.id}
+                href={link.id === 'home' ? '/' : `/#${link.id}`}
+                onClick={(e) => handleNav(e, link.id)}
+                className={`font-manrope text-[13px] font-bold no-underline py-2 border-b-2 transition-colors ${
+                  active === link.id
+                    ? 'text-sk-purple border-sk-gold'
+                    : 'text-sk-ink border-transparent hover:text-sk-mid'
+                }`}
               >
                 {link.label}
-              </NavLink>
+              </a>
             ))}
           </div>
 
           {/* Mobile / tablet menu toggle */}
           <button
-            className="lg:hidden shrink-0 w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#dccbe8] bg-white text-sk-purple"
+            className="lg:hidden shrink-0 w-12 h-12 inline-flex items-center justify-center rounded-full border border-[#cdbfe8] bg-white/80 text-sk-purple"
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -82,20 +114,19 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Full-screen mobile menu. Rendered OUTSIDE the header on purpose: a
-          fixed element inside a parent with backdrop-filter/transform is
-          positioned relative to that parent, not the screen. */}
+      {/* Full-screen mobile menu, outside the blurred header (a fixed child of a
+          backdrop-filter parent would be trapped inside the header). */}
       {open && (
         <div
           id="mobile-menu"
           className="lg:hidden fixed inset-0 z-[60] overflow-y-auto overflow-x-hidden"
-          style={{ background: "linear-gradient(160deg,#4a2569 0%,#291439 70%)" }}
+          style={{ background: 'linear-gradient(160deg,#512898 0%,#152458 75%)' }}
         >
           <div className="container-sk pt-5 pb-10">
-            <div className="flex items-center justify-between gap-4 min-h-[54px]">
+            <div className="flex items-center justify-between gap-4 min-h-[64px]">
               {brand(true)}
               <button
-                className="shrink-0 w-11 h-11 inline-flex items-center justify-center rounded-full border border-white/30 text-white"
+                className="shrink-0 w-12 h-12 inline-flex items-center justify-center rounded-full border border-white/30 text-white"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
               >
@@ -106,18 +137,16 @@ export default function Navbar() {
             </div>
             <div className="grid mt-10">
               {links.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    `font-serif text-[27px] sm:text-[30px] no-underline py-4 border-b border-white/15 ${
-                      isActive ? 'text-[#d6bddf] italic' : 'text-white'
-                    }`
-                  }
+                <a
+                  key={link.id}
+                  href={link.id === 'home' ? '/' : `/#${link.id}`}
+                  onClick={(e) => handleNav(e, link.id)}
+                  className={`font-serif text-[27px] sm:text-[30px] no-underline py-4 border-b border-white/15 ${
+                    active === link.id ? 'text-sk-gold italic' : 'text-white'
+                  }`}
                 >
                   {link.label}
-                </NavLink>
+                </a>
               ))}
             </div>
           </div>

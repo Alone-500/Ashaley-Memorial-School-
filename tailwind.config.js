@@ -4,16 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        violet: '#645394',
-        'violet-deep': '#443868',
-        cream: '#FCEFC0',
-        ink: '#211E27',
-        'sk-ink': '#21162a',
-        'sk-soft': '#574c5e',
-        'sk-purple': '#4a2569',
-        'sk-dark': '#291439',
-        'sk-mid': '#694282',
-        'sk-lilac': '#e7dced',
+        // Brand palette (admin + public site)
+        violet: '#7B41E0',        // Electric Violet
+        'violet-deep': '#512898', // Royal Purple
+        lavender: '#E3D8F6',      // Soft Lavender
+        ink: '#242831',           // Dark gray text
+        'sk-ink': '#242831',
+        'sk-soft': '#4a4f5c',
+        'sk-purple': '#512898',   // Royal Purple
+        'sk-mid': '#7B41E0',      // Electric Violet
+        'sk-lilac': '#E3D8F6',    // Soft Lavender
+        'sk-gray': '#EEF0F5',     // Cloud Gray
+        'sk-dark': '#152458',     // Midnight Navy
+        'sk-teal': '#0A7577',     // Digital Teal
+        'sk-gold': '#F4C95A',     // Achievement Gold
       },
       fontFamily: {
         display: ['Lora', 'serif'],

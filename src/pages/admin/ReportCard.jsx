@@ -211,7 +211,7 @@ export default function ReportCard() {
 
       {reportCard && (
         <p className={`inline-block text-sm font-bold py-1 px-3 rounded-full mb-4 capitalize print:hidden ${
-          reportCard.status === 'approved' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'
+          reportCard.status === 'approved' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'
         }`}>
           {reportCard.status}
         </p>
@@ -220,7 +220,7 @@ export default function ReportCard() {
       {error && <p className="text-red-700 font-bold mb-4 print:hidden">{error}</p>}
 
       {!allSubjectsComplete && sbaRows?.length > 0 && (
-        <p className="text-sm bg-cream text-violet-deep font-bold inline-block py-1 px-3 rounded-full mb-4 print:hidden">
+        <p className="text-sm bg-lavender text-violet-deep font-bold inline-block py-1 px-3 rounded-full mb-4 print:hidden">
           Some subjects aren't fully scored yet
         </p>
       )}
@@ -239,7 +239,7 @@ export default function ReportCard() {
           </thead>
           <tbody>
             {sbaRows?.map((r) => (
-              <tr key={r.id} className="border-b border-cream">
+              <tr key={r.id} className="border-b border-lavender">
                 <td className="py-2 pr-2">{r.subjects?.name}</td>
                 <td className="py-2 pr-2">{r.class_score?.toFixed(1) ?? '—'}</td>
                 <td className="py-2 pr-2">{r.exam_score_halved?.toFixed(1) ?? '—'}</td>
@@ -293,7 +293,7 @@ export default function ReportCard() {
           <h2 className="text-xl mb-3">Developmental Checklist</h2>
           <div className="space-y-1">
             {checklist.map((c, i) => (
-              <div key={i} className="flex justify-between text-base border-b border-cream py-1">
+              <div key={i} className="flex justify-between text-base border-b border-lavender py-1">
                 <span>{c.checklist_items?.statement}</span>
                 <span className="font-bold text-violet-deep">{c.rating}</span>
               </div>

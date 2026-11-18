@@ -262,7 +262,7 @@ export default function SbaEntry() {
         {selected.class_name} · {term} · {academicYear}
       </p>
       {!selected.directAccess && (
-        <p className="text-sm bg-cream text-violet-deep font-bold inline-block py-1 px-3 rounded-full mb-4">
+        <p className="text-sm bg-lavender text-violet-deep font-bold inline-block py-1 px-3 rounded-full mb-4">
           You aren't the assigned teacher for this subject — changes go to that teacher for approval.
         </p>
       )}
@@ -302,7 +302,7 @@ function StudentRow({ student, directAccess, expanded, onToggle, onSave }) {
     ? 'bg-violet text-white'
     : student.completion === 0
       ? 'bg-white border-2 border-violet text-violet-deep'
-      : 'bg-cream text-violet-deep'
+      : 'bg-lavender text-violet-deep'
 
   async function handleSave() {
     setSaveError('')
@@ -332,7 +332,7 @@ function StudentRow({ student, directAccess, expanded, onToggle, onSave }) {
         <span className="font-bold text-lg">{student.full_name}</span>
         <span className="flex gap-2">
           {student.pending && (
-            <span className="text-sm bg-cream text-violet-deep font-bold py-1 px-3 rounded-full whitespace-nowrap">
+            <span className="text-sm bg-lavender text-violet-deep font-bold py-1 px-3 rounded-full whitespace-nowrap">
               Pending approval
             </span>
           )}

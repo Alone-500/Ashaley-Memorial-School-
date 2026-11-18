@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import { useAuth } from '../../admin/AuthContext'
 
@@ -25,10 +25,16 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white px-5">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-5">
+    <div className="admin-skin min-h-screen flex items-center justify-center px-5 py-10">
+      <Link
+        to="/"
+        className="absolute top-5 left-5 btn-outline !py-2.5 !px-5 text-base no-underline"
+      >
+        Back to website
+      </Link>
+      <form onSubmit={handleSubmit} className="plain-card w-full max-w-sm space-y-5 !p-7">
         <div className="text-center mb-6">
-          <img src="/crest.png" alt="" className="w-16 h-16 mx-auto mb-3" />
+          <img src="/crest.png" alt="" className="h-20 w-auto mx-auto mb-3" />
           <h1 className="text-2xl">Admin Login</h1>
           <p className="text-base text-ink">Ashaley Memorial School Complex</p>
         </div>

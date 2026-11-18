@@ -89,7 +89,7 @@ export default function Receipt() {
 
 function Row({ label, value, bold }) {
   return (
-    <div className="flex justify-between border-b border-cream pb-2">
+    <div className="flex justify-between border-b border-lavender pb-2">
       <span className="font-bold text-violet-deep">{label}</span>
       <span className={bold ? 'font-bold text-lg' : ''}>{value || '—'}</span>
     </div>

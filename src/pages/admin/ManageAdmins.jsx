@@ -158,7 +158,7 @@ export default function ManageAdmins() {
               <div className="text-sm text-ink">{admin.email}</div>
               <div className="flex items-center gap-2">
                 <span className="text-sm capitalize text-violet-deep font-bold">{admin.role}</span>
-                <span className={`text-xs font-bold py-0.5 px-2 rounded-full ${admin.active ? 'bg-cream text-violet-deep' : 'bg-red-700 text-white'}`}>
+                <span className={`text-xs font-bold py-0.5 px-2 rounded-full ${admin.active ? 'bg-lavender text-violet-deep' : 'bg-red-700 text-white'}`}>
                   {admin.active ? 'Active' : 'Deactivated'}
                 </span>
               </div>

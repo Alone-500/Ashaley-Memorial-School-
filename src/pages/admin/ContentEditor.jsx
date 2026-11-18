@@ -25,7 +25,7 @@ export default function ContentEditor() {
             key={t}
             onClick={() => setTab(t)}
             className={`px-4 py-2 rounded-md font-bold capitalize whitespace-nowrap ${
-              tab === t ? 'bg-violet text-white' : 'bg-cream text-violet-deep'
+              tab === t ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'
             }`}
           >
             {t}
@@ -315,7 +315,7 @@ function GalleryEditor() {
         {media?.map((item) => (
           <div key={item.id} className="border-2 border-violet rounded-lg overflow-hidden">
             <img src={item.media_url} alt="" className="w-full aspect-square object-cover" />
-            <button onClick={() => remove(item.id)} className="w-full py-2 bg-cream text-violet-deep font-bold">
+            <button onClick={() => remove(item.id)} className="w-full py-2 bg-lavender text-violet-deep font-bold">
               Delete
             </button>
           </div>

@@ -104,7 +104,7 @@ export default function Timetable() {
 
       {error && <p className="text-red-700 font-bold mb-4">{error}</p>}
       {conflictWarning && (
-        <p className="bg-cream text-violet-deep font-bold p-3 rounded-md mb-4">{conflictWarning}</p>
+        <p className="bg-lavender text-violet-deep font-bold p-3 rounded-md mb-4">{conflictWarning}</p>
       )}
 
       {selectedClassId && (
@@ -120,19 +120,19 @@ export default function Timetable() {
               {SCHEDULE.map((item, idx) => (
                 item.type === 'break' ? (
                   <tr key={`break-${idx}`}>
-                    <td colSpan={DAYS.length + 1} className="p-2 text-center font-bold bg-cream text-violet-deep border-b border-cream">
+                    <td colSpan={DAYS.length + 1} className="p-2 text-center font-bold bg-lavender text-violet-deep border-b border-lavender">
                       {item.label}
                     </td>
                   </tr>
                 ) : (
                   item.periods.map((p) => (
                     <tr key={p}>
-                      <td className="p-2 font-bold border-b border-cream">{p}</td>
+                      <td className="p-2 font-bold border-b border-lavender">{p}</td>
                       {DAYS.map((d) => {
                         const slot = slots[`${d}-${p}`]
                         const key = `${d}-${p}`
                         return (
-                          <td key={d} className="p-1 border-b border-cream align-top">
+                          <td key={d} className="p-1 border-b border-lavender align-top">
                             {canEdit && editingSlot === key ? (
                               <SlotEditor
                                 subjects={subjects}
@@ -145,7 +145,7 @@ export default function Timetable() {
                             ) : (
                               <button
                                 onClick={() => canEdit && setEditingSlot(key)}
-                                className={`w-full text-left p-2 rounded-md ${slot ? 'bg-cream' : 'bg-white border border-violet/30'}`}
+                                className={`w-full text-left p-2 rounded-md ${slot ? 'bg-lavender' : 'bg-white border border-violet/30'}`}
                               >
                                 {slot ? (
                                   <>

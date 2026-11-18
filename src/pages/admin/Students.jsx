@@ -216,7 +216,7 @@ export default function Students() {
               <div key={className} className="border-2 border-violet rounded-lg overflow-hidden">
                 <button
                   onClick={() => toggleClass(className)}
-                  className="w-full flex items-center justify-between px-4 py-3 bg-cream text-left"
+                  className="w-full flex items-center justify-between px-4 py-3 bg-lavender text-left"
                 >
                   <span className="font-bold text-lg text-violet-deep">
                     {className} <span className="text-sm font-normal text-ink">({grouped[className].length})</span>
@@ -234,7 +234,7 @@ export default function Students() {
                             {s.guardian_name && `Guardian: ${s.guardian_name}`}
                           </div>
                           <div className="flex flex-wrap gap-2 mt-2">
-                            <span className="text-sm bg-cream text-violet-deep font-bold py-1 px-2 rounded-full">
+                            <span className="text-sm bg-lavender text-violet-deep font-bold py-1 px-2 rounded-full">
                               {s.days_present} present · {s.days_absent} absent
                             </span>
                             {canSeeFinance && Number(s.arrears) > 0 && (
@@ -271,7 +271,7 @@ export default function Students() {
                               <button
                                 onClick={() => handleDelete(s)}
                                 disabled={deleting}
-                                className="btn-solid bg-red-700 border-red-700"
+                                className="btn-solid bg-none bg-red-700 border-red-700"
                               >
                                 {deleting ? 'Deleting…' : 'Yes, delete'}
                               </button>

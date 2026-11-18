@@ -62,7 +62,7 @@ export default function Announcements() {
           <div key={a.id} className="plain-card">
             <div className="flex items-center justify-between gap-4 mb-2">
               <h3 className="text-lg font-bold">{a.title}</h3>
-              <span className="text-sm bg-cream text-violet-deep font-bold py-1 px-3 rounded-full capitalize whitespace-nowrap">
+              <span className="text-sm bg-lavender text-violet-deep font-bold py-1 px-3 rounded-full capitalize whitespace-nowrap">
                 {a.audience}
               </span>
             </div>

@@ -9,10 +9,10 @@ export default function PromotionArchive() {
     <div>
       <h1 className="text-2xl mb-6">Promotion & Archive</h1>
       <div className="flex gap-2 mb-6">
-        <button onClick={() => setTab('promotion')} className={`px-4 py-2 rounded-md font-bold ${tab === 'promotion' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'}`}>
+        <button onClick={() => setTab('promotion')} className={`px-4 py-2 rounded-md font-bold ${tab === 'promotion' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}>
           Promote Students
         </button>
-        <button onClick={() => setTab('archive')} className={`px-4 py-2 rounded-md font-bold ${tab === 'archive' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'}`}>
+        <button onClick={() => setTab('archive')} className={`px-4 py-2 rounded-md font-bold ${tab === 'archive' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}>
           Year-End Archive
         </button>
       </div>
@@ -80,7 +80,7 @@ function PromotionTab() {
       </p>
 
       {result && (
-        <div className="plain-card mb-6 bg-cream/30">
+        <div className="plain-card mb-6 bg-lavender/30">
           <p className="font-bold">Done: {result.promoted_count} promoted, {result.retained_count} retained, {result.graduated_count} graduated.</p>
         </div>
       )}
@@ -124,7 +124,7 @@ function PromotionTab() {
               Promote This Class
             </button>
           ) : (
-            <div className="plain-card bg-cream/30">
+            <div className="plain-card bg-lavender/30">
               <p className="font-bold mb-4">
                 Confirm: {students.length - retained.size} students will advance, {retained.size} will be retained. This cannot be undone automatically.
               </p>
@@ -234,7 +234,7 @@ function ArchiveTab() {
             2. Reset This Year
           </button>
         ) : (
-          <div className="bg-cream/40 rounded-md p-3">
+          <div className="bg-lavender/40 rounded-md p-3">
             <p className="font-bold mb-3">This clears scores, checklist ratings, report cards, invoices, payments, and expenditures for {academicYear}. Cannot be undone. Sure?</p>
             <div className="flex gap-3">
               <button onClick={handleReset} disabled={resetting} className="btn-solid flex-1">

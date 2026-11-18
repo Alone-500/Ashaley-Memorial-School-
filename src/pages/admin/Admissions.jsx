@@ -44,7 +44,7 @@ export default function Admissions() {
             key={f}
             onClick={() => setFilter(f)}
             className={`px-4 py-2 rounded-md font-bold capitalize ${
-              filter === f ? 'bg-violet text-white' : 'bg-cream text-violet-deep'
+              filter === f ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'
             }`}
           >
             {f}
@@ -83,7 +83,7 @@ function ApplicationCard({ application, canReview, onUpdateStatus }) {
     ? 'bg-violet text-white'
     : application.status === 'rejected'
       ? 'bg-red-700 text-white'
-      : 'bg-cream text-violet-deep'
+      : 'bg-lavender text-violet-deep'
 
   return (
     <div className="plain-card">
@@ -101,7 +101,7 @@ function ApplicationCard({ application, canReview, onUpdateStatus }) {
         <div className="mt-4 space-y-3">
           <div className="space-y-1">
             {Object.entries(data).map(([key, value]) => (
-              <div key={key} className="flex justify-between text-base border-b border-cream py-1">
+              <div key={key} className="flex justify-between text-base border-b border-lavender py-1">
                 <span className="font-bold capitalize">{key.replace(/_/g, ' ')}</span>
                 <span>{value || '—'}</span>
               </div>

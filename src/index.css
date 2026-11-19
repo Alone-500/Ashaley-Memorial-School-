@@ -244,32 +244,32 @@
 /* 1. Violet mass hugging the right edge, sliding up and down it */
 .edge-glow .fg-1 {
   width: 90vmax; height: 90vmax; right: -50vmax; top: -12vmax;
-  background: radial-gradient(closest-side, rgba(123, 65, 224, .34) 0%, rgba(123, 65, 224, .22) 45%, rgba(123, 65, 224, .08) 75%, rgba(123, 65, 224, 0) 100%);
-  animation: fg-1 19s ease-in-out infinite;
+  background: radial-gradient(closest-side, rgba(123, 65, 224, .38) 0%, rgba(123, 65, 224, .25) 45%, rgba(123, 65, 224, .08) 75%, rgba(123, 65, 224, 0) 100%);
+  animation: fg-1 7s ease-in-out infinite;
 }
 /* 2. Lavender wisp stretching diagonally from the upper left */
 .edge-glow .fg-2 {
   width: 120vmax; height: 40vmax; left: -46vmax; top: 6vmax;
   background: radial-gradient(closest-side, rgba(123, 65, 224, .20) 0%, rgba(227, 216, 246, .55) 42%, rgba(227, 216, 246, 0) 100%);
-  animation: fg-2 23s ease-in-out infinite;
+  animation: fg-2 11s ease-in-out infinite;
 }
 /* 3. Gold / orange (peach) swell rising from the bottom left */
 .edge-glow .fg-3 {
-  width: 80vmax; height: 80vmax; left: -34vmax; bottom: -42vmax;
-  background: radial-gradient(closest-side, rgba(255, 154, 77, .30) 0%, rgba(244, 201, 90, .24) 48%, rgba(244, 201, 90, .08) 78%, rgba(244, 201, 90, 0) 100%);
-  animation: fg-3 27s ease-in-out infinite;
+  width: 80vmax; height: 80vmax; left: -34vmax; bottom: -30vmax;
+  background: radial-gradient(closest-side, rgba(255, 154, 77, .42) 0%, rgba(244, 201, 90, .34) 48%, rgba(244, 201, 90, .12) 78%, rgba(244, 201, 90, 0) 100%);
+  animation: fg-3 8s ease-in-out infinite;
 }
 /* 4. Violet-into-orange blend climbing the lower right */
 .edge-glow .fg-4 {
   width: 70vmax; height: 70vmax; right: -38vmax; bottom: -24vmax;
-  background: radial-gradient(closest-side, rgba(255, 154, 77, .22) 0%, rgba(123, 65, 224, .26) 52%, rgba(123, 65, 224, 0) 100%);
-  animation: fg-4 31s ease-in-out infinite;
+  background: radial-gradient(closest-side, rgba(255, 154, 77, .32) 0%, rgba(123, 65, 224, .28) 52%, rgba(123, 65, 224, 0) 100%);
+  animation: fg-4 9.5s ease-in-out infinite;
 }
 /* 5. Faint gold glow drifting across the top */
 .edge-glow .fg-5 {
   width: 60vmax; height: 46vmax; right: 4vmax; top: -26vmax;
-  background: radial-gradient(closest-side, rgba(244, 201, 90, .24) 0%, rgba(244, 201, 90, .10) 60%, rgba(244, 201, 90, 0) 100%);
-  animation: fg-5 37s ease-in-out infinite;
+  background: radial-gradient(closest-side, rgba(244, 201, 90, .32) 0%, rgba(244, 201, 90, .14) 60%, rgba(244, 201, 90, 0) 100%);
+  animation: fg-5 13s ease-in-out infinite;
 }
 
 /* Phones: drop the smallest layer and shrink the rest to keep the GPU light */
@@ -282,31 +282,31 @@
 
 /* Every keyframe set starts and ends in the same state, so each loop is seamless */
 @keyframes fg-1 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
-  25%      { transform: translate3d(-6vmax, 18vmax, 0) scale(1.12, .86) rotate(12deg); }
-  50%      { transform: translate3d(-2vmax, 38vmax, 0) scale(.9, 1.15) rotate(-8deg); }
-  75%      { transform: translate3d(-9vmax, 14vmax, 0) scale(1.08, .92) rotate(6deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); opacity: 1; }
+  25%      { transform: translate3d(-8vmax, 24vmax, 0) scale(1.18, .8) rotate(14deg); opacity: .75; }
+  50%      { transform: translate3d(-2vmax, 50vmax, 0) scale(.85, 1.2) rotate(-10deg); opacity: 1; }
+  75%      { transform: translate3d(-12vmax, 20vmax, 0) scale(1.12, .88) rotate(8deg); opacity: .8; }
 }
 @keyframes fg-2 {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-18deg) scale(1, 1); }
-  33%      { transform: translate3d(26vmax, 14vmax, 0) rotate(-6deg) scale(1.2, .8); }
-  66%      { transform: translate3d(10vmax, 30vmax, 0) rotate(-26deg) scale(.9, 1.25); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-18deg) scale(1, 1); opacity: 1; }
+  33%      { transform: translate3d(34vmax, 18vmax, 0) rotate(-4deg) scale(1.25, .75); opacity: .7; }
+  66%      { transform: translate3d(12vmax, 40vmax, 0) rotate(-30deg) scale(.85, 1.3); opacity: 1; }
 }
 @keyframes fg-3 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(.9, .9); }
-  30%      { transform: translate3d(30vmax, -14vmax, 0) scale(1.25, 1); }
-  60%      { transform: translate3d(12vmax, -4vmax, 0) scale(1, 1.22); }
-  80%      { transform: translate3d(-4vmax, -10vmax, 0) scale(1.1, .95); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.85, .85); opacity: .8; }
+  30%      { transform: translate3d(38vmax, -18vmax, 0) scale(1.3, 1); opacity: 1; }
+  60%      { transform: translate3d(14vmax, -6vmax, 0) scale(1, 1.25); opacity: .9; }
+  80%      { transform: translate3d(-6vmax, -14vmax, 0) scale(1.12, .92); opacity: 1; }
 }
 @keyframes fg-4 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
-  35%      { transform: translate3d(-10vmax, -40vmax, 0) scale(1.2, .85) rotate(-14deg); }
-  70%      { transform: translate3d(-4vmax, -18vmax, 0) scale(.88, 1.2) rotate(10deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); opacity: 1; }
+  35%      { transform: translate3d(-12vmax, -50vmax, 0) scale(1.25, .8) rotate(-16deg); opacity: .75; }
+  70%      { transform: translate3d(-5vmax, -22vmax, 0) scale(.85, 1.25) rotate(12deg); opacity: 1; }
 }
 @keyframes fg-5 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
-  40%      { transform: translate3d(-42vmax, 12vmax, 0) scale(1.3, .8); }
-  75%      { transform: translate3d(-18vmax, 4vmax, 0) scale(.85, 1.2); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); opacity: 1; }
+  40%      { transform: translate3d(-50vmax, 16vmax, 0) scale(1.35, .75); opacity: .7; }
+  75%      { transform: translate3d(-22vmax, 6vmax, 0) scale(.82, 1.25); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

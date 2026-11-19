@@ -50,7 +50,7 @@ export default function FluidBackground() {
     }
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.target.classList.toggle('is-near', e.isIntersecting)),
-      { rootMargin: '100% 0px 100% 0px' }
+      { rootMargin: '60% 0px 60% 0px' }
     )
     panels.forEach((p) => io.observe(p))
     return () => io.disconnect()

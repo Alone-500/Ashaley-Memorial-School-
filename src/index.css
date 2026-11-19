@@ -204,15 +204,17 @@
 
 /* ------------------------------------------------------------------
    Fluid gradient background (main site only) - components/EdgeGlow.jsx
-   Five overlapping gradient layers, each animated independently with a
-   different duration and path. Layers drift, stretch (non-uniform scale),
-   rotate and breathe, so the shapes morph organically rather than fading
-   between colours. Colours are the existing palette: Electric Violet,
-   Soft Lavender, Gold and Orange. Only transform is animated (GPU-friendly).
-   The background is part of the page (it scrolls with the content) and is
-   repeated in panels to the end of the page. The container clips everything,
-   so nothing can create scroll overflow, and sizes use vmax so the layers
-   always cover the screen in portrait, landscape and when the window is resized.
+   Five large, saturated gradient fields that overlap and flow across the
+   screen: violet, lavender, orange and gold from the existing palette. Where
+   they overlap they blend into the pink/peach tones of the reference.
+   Each field has its own duration and path (drift + non-uniform stretch +
+   rotation + breathing), so the shapes morph organically and the combined
+   pattern takes a very long time to repeat. Only transform and opacity are
+   animated (GPU-friendly). The background is part of the page (it scrolls
+   with the content) and is repeated in panels to the end of the page; the
+   container clips everything so nothing can create scroll overflow, and all
+   sizes use vmax so the fields cover the screen in portrait, landscape and
+   after a resize.
    ------------------------------------------------------------------ */
 .edge-glow {
   position: absolute;
@@ -220,6 +222,7 @@
   overflow: hidden;
   pointer-events: none;
   z-index: -1;
+  --fg-slow: 1;   /* animation slow-down factor (1 = normal speed) */
 }
 .edge-glow .fg-panel {
   position: absolute;
@@ -230,87 +233,94 @@
 .edge-glow .fg-panel .fg { animation-delay: var(--fg-d, 0s); }
 /* panels far from the screen are paused and hidden to save the GPU */
 .edge-glow .fg-panel:not(.is-near) .fg { animation-play-state: paused; visibility: hidden; }
+
 .edge-glow .fg {
   position: absolute;
   border-radius: 50%;
-  will-change: transform;
+  will-change: transform, opacity;
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
 }
 @media (min-width: 1024px) {
-  .edge-glow .fg { filter: blur(18px); }      /* extra softness on desktop only */
+  .edge-glow .fg { filter: blur(24px); }      /* extra softness on desktop only */
 }
 
-/* 1. Violet mass hugging the right edge, sliding up and down it */
+/* 1. Violet field, upper left, sweeping down and across */
 .edge-glow .fg-1 {
-  width: 90vmax; height: 90vmax; right: -50vmax; top: -12vmax;
-  background: radial-gradient(closest-side, rgba(123, 65, 224, .38) 0%, rgba(123, 65, 224, .25) 45%, rgba(123, 65, 224, .08) 75%, rgba(123, 65, 224, 0) 100%);
-  animation: fg-1 7s ease-in-out infinite;
+  width: 120vmax; height: 120vmax; left: -48vmax; top: -44vmax;
+  background: radial-gradient(closest-side, rgba(123, 65, 224, .62) 0%, rgba(123, 65, 224, .48) 38%, rgba(123, 65, 224, .22) 70%, rgba(123, 65, 224, 0) 100%);
+  animation: fg-1 calc(7s * var(--fg-slow)) ease-in-out infinite;
 }
-/* 2. Lavender wisp stretching diagonally from the upper left */
+/* 2. Lavender / violet band stretching across the top right */
 .edge-glow .fg-2 {
-  width: 120vmax; height: 40vmax; left: -46vmax; top: 6vmax;
-  background: radial-gradient(closest-side, rgba(123, 65, 224, .20) 0%, rgba(227, 216, 246, .55) 42%, rgba(227, 216, 246, 0) 100%);
-  animation: fg-2 11s ease-in-out infinite;
+  width: 150vmax; height: 64vmax; right: -66vmax; top: -8vmax;
+  background: radial-gradient(closest-side, rgba(123, 65, 224, .44) 0%, rgba(227, 216, 246, .70) 48%, rgba(227, 216, 246, 0) 100%);
+  animation: fg-2 calc(11s * var(--fg-slow)) ease-in-out infinite;
 }
-/* 3. Gold / orange (peach) swell rising from the bottom left */
+/* 3. Orange field rising from the lower right */
 .edge-glow .fg-3 {
-  width: 80vmax; height: 80vmax; left: -34vmax; bottom: -30vmax;
-  background: radial-gradient(closest-side, rgba(255, 154, 77, .42) 0%, rgba(244, 201, 90, .34) 48%, rgba(244, 201, 90, .12) 78%, rgba(244, 201, 90, 0) 100%);
-  animation: fg-3 8s ease-in-out infinite;
+  width: 110vmax; height: 110vmax; right: -48vmax; bottom: -46vmax;
+  background: radial-gradient(closest-side, rgba(255, 154, 77, .52) 0%, rgba(255, 154, 77, .40) 40%, rgba(244, 201, 90, .20) 72%, rgba(244, 201, 90, 0) 100%);
+  animation: fg-3 calc(8s * var(--fg-slow)) ease-in-out infinite;
 }
-/* 4. Violet-into-orange blend climbing the lower right */
+/* 4. Gold field drifting along the lower left */
 .edge-glow .fg-4 {
-  width: 70vmax; height: 70vmax; right: -38vmax; bottom: -24vmax;
-  background: radial-gradient(closest-side, rgba(255, 154, 77, .32) 0%, rgba(123, 65, 224, .28) 52%, rgba(123, 65, 224, 0) 100%);
-  animation: fg-4 9.5s ease-in-out infinite;
+  width: 100vmax; height: 100vmax; left: -44vmax; bottom: -36vmax;
+  background: radial-gradient(closest-side, rgba(244, 201, 90, .60) 0%, rgba(244, 201, 90, .46) 40%, rgba(244, 201, 90, .18) 72%, rgba(244, 201, 90, 0) 100%);
+  animation: fg-4 calc(9.5s * var(--fg-slow)) ease-in-out infinite;
 }
-/* 5. Faint gold glow drifting across the top */
+/* 5. Lavender band crossing the middle: softens the blend between the violet and the warm fields */
 .edge-glow .fg-5 {
-  width: 60vmax; height: 46vmax; right: 4vmax; top: -26vmax;
-  background: radial-gradient(closest-side, rgba(244, 201, 90, .32) 0%, rgba(244, 201, 90, .14) 60%, rgba(244, 201, 90, 0) 100%);
-  animation: fg-5 13s ease-in-out infinite;
+  width: 90vmax; height: 90vmax; left: -6vmax; top: 18vmax;
+  background: radial-gradient(closest-side, rgba(227, 216, 246, .50) 0%, rgba(160, 110, 235, .30) 52%, rgba(123, 65, 224, 0) 100%);
+  animation: fg-5 calc(13s * var(--fg-slow)) ease-in-out infinite;
 }
 
-/* Phones: drop the smallest layer and shrink the rest to keep the GPU light */
+/* Phones: slightly smaller fields to keep the GPU light */
 @media (max-width: 640px) {
-  .edge-glow .fg-5 { display: none; }
-  .edge-glow .fg-1 { width: 84vmax; height: 84vmax; right: -48vmax; }
-  .edge-glow .fg-3 { width: 76vmax; height: 76vmax; left: -36vmax; bottom: -40vmax; }
-  .edge-glow .fg-4 { width: 70vmax; height: 70vmax; right: -40vmax; }
+  .edge-glow .fg-1 { width: 104vmax; height: 104vmax; left: -42vmax; top: -38vmax; }
+  .edge-glow .fg-2 { width: 128vmax; height: 56vmax; right: -58vmax; }
+  .edge-glow .fg-3 { width: 94vmax; height: 94vmax; right: -42vmax; bottom: -40vmax; }
+  .edge-glow .fg-4 { width: 86vmax; height: 86vmax; left: -38vmax; bottom: -30vmax; }
+  .edge-glow .fg-5 { width: 78vmax; height: 78vmax; }
 }
 
 /* Every keyframe set starts and ends in the same state, so each loop is seamless */
 @keyframes fg-1 {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); opacity: 1; }
-  25%      { transform: translate3d(-8vmax, 24vmax, 0) scale(1.18, .8) rotate(14deg); opacity: .75; }
-  50%      { transform: translate3d(-2vmax, 50vmax, 0) scale(.85, 1.2) rotate(-10deg); opacity: 1; }
-  75%      { transform: translate3d(-12vmax, 20vmax, 0) scale(1.12, .88) rotate(8deg); opacity: .8; }
+  25%      { transform: translate3d(22vmax, 18vmax, 0) scale(1.2, .82) rotate(16deg); opacity: .8; }
+  50%      { transform: translate3d(34vmax, 46vmax, 0) scale(.86, 1.22) rotate(-10deg); opacity: 1; }
+  75%      { transform: translate3d(10vmax, 24vmax, 0) scale(1.14, .88) rotate(8deg); opacity: .85; }
 }
 @keyframes fg-2 {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-18deg) scale(1, 1); opacity: 1; }
-  33%      { transform: translate3d(34vmax, 18vmax, 0) rotate(-4deg) scale(1.25, .75); opacity: .7; }
-  66%      { transform: translate3d(12vmax, 40vmax, 0) rotate(-30deg) scale(.85, 1.3); opacity: 1; }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg) scale(1, 1); opacity: 1; }
+  33%      { transform: translate3d(-40vmax, 26vmax, 0) rotate(-2deg) scale(1.25, .75); opacity: .75; }
+  66%      { transform: translate3d(-14vmax, 52vmax, 0) rotate(-28deg) scale(.85, 1.3); opacity: 1; }
 }
 @keyframes fg-3 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(.85, .85); opacity: .8; }
-  30%      { transform: translate3d(38vmax, -18vmax, 0) scale(1.3, 1); opacity: 1; }
-  60%      { transform: translate3d(14vmax, -6vmax, 0) scale(1, 1.25); opacity: .9; }
-  80%      { transform: translate3d(-6vmax, -14vmax, 0) scale(1.12, .92); opacity: 1; }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); opacity: 1; }
+  30%      { transform: translate3d(-34vmax, -30vmax, 0) scale(1.25, .85) rotate(-14deg); opacity: .8; }
+  60%      { transform: translate3d(-10vmax, -52vmax, 0) scale(.85, 1.25) rotate(10deg); opacity: 1; }
+  80%      { transform: translate3d(-24vmax, -12vmax, 0) scale(1.1, .92) rotate(-6deg); opacity: .9; }
 }
 @keyframes fg-4 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); opacity: 1; }
-  35%      { transform: translate3d(-12vmax, -50vmax, 0) scale(1.25, .8) rotate(-16deg); opacity: .75; }
-  70%      { transform: translate3d(-5vmax, -22vmax, 0) scale(.85, 1.25) rotate(12deg); opacity: 1; }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.9, .9); opacity: .85; }
+  30%      { transform: translate3d(46vmax, -18vmax, 0) scale(1.3, 1) rotate(12deg); opacity: 1; }
+  60%      { transform: translate3d(22vmax, -40vmax, 0) scale(1, 1.25) rotate(-10deg); opacity: .8; }
+  80%      { transform: translate3d(-6vmax, -14vmax, 0) scale(1.12, .92); opacity: 1; }
 }
 @keyframes fg-5 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); opacity: 1; }
-  40%      { transform: translate3d(-50vmax, 16vmax, 0) scale(1.35, .75); opacity: .7; }
-  75%      { transform: translate3d(-22vmax, 6vmax, 0) scale(.82, 1.25); opacity: 1; }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); opacity: 1; }
+  35%      { transform: translate3d(44vmax, -22vmax, 0) scale(1.25, .8) rotate(18deg); opacity: .7; }
+  70%      { transform: translate3d(-18vmax, 30vmax, 0) scale(.85, 1.25) rotate(-14deg); opacity: 1; }
 }
 
+/* Reduced motion: many phones switch this on through "Remove animations" or
+   power saving without the owner realising. A fully frozen background looked
+   broken, so here the flow simply runs a little slower. Set --fg-slow to a very
+   large number (e.g. 100000) if you want it to stop completely instead. */
 @media (prefers-reduced-motion: reduce) {
-  .edge-glow .fg { animation: none !important; }
+  .edge-glow { --fg-slow: 1.6; }
 }
 @media print {
   .edge-glow { display: none !important; }

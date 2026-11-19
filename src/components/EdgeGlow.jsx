@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 // All the motion is CSS (see "Fluid gradient background" in index.css); the
 // script only counts how many panels the page needs and pauses the ones that
 // are far off-screen, to keep phones fast.
-const PANEL_RATIO = 1.6 // panel height = 1.6 x the screen height
+const PANEL_RATIO = 1.1 // panel height = 1.1 x the screen height, so every screen shows all the layers
 
 export default function FluidBackground() {
   const ref = useRef(null)

@@ -1,34 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Fluid gradient background (main site only). It is part of the page, so it
-// scrolls with the content, and the same set of five independently animated
-// gradient layers repeats in "panels" down the whole page height. Each panel
-// starts at a different point of the animation so neighbours never look alike.
-// All the motion is CSS (see "Fluid gradient background" in index.css); the
-// script only counts how many panels the page needs and pauses the ones that
-// are far off-screen, to keep phones fast.
-const PANEL_RATIO = 1.1 // panel height = 1.1 x the screen height, so every screen shows all the layers
+// Edge semicircles (main site only), on a white page.
+// One semicircle is in view at a time, alternating right / left, scrolling with
+// the page and repeating down to the end. Inside each one, four colour fields
+// (violet, lavender, orange, gold) flow and blend like a fluid gradient.
+// All motion is CSS (see "Edge semicircles" in index.css). The script only
+// counts how many semicircles the page needs and pauses far-away ones.
+const SPACING = 1.5 // distance between semicircles, in screen heights
 
-export default function FluidBackground() {
+export default function EdgeGlow() {
   const ref = useRef(null)
-  const [count, setCount] = useState(6)
+  const [count, setCount] = useState(4)
   const [vh, setVh] = useState(() => (typeof window === 'undefined' ? 800 : window.innerHeight))
 
-  // How many panels does the page need? (re-measured as content loads/resizes)
   useEffect(() => {
     const parent = ref.current && ref.current.parentElement
     if (!parent) return
-
     let lastWidth = window.innerWidth
     const update = () => {
-      // Ignore height-only changes (mobile address bar) so nothing jumps while scrolling.
+      // ignore height-only changes (mobile address bar) so nothing jumps while scrolling
       if (window.innerWidth !== lastWidth) {
         lastWidth = window.innerWidth
         setVh(window.innerHeight)
       }
-      setCount(Math.max(1, Math.ceil(parent.scrollHeight / (vh * PANEL_RATIO))))
+      setCount(Math.max(1, Math.ceil((parent.scrollHeight - vh * 0.7) / (vh * SPACING))))
     }
-
     update()
     const ro = new ResizeObserver(update)
     ro.observe(parent)
@@ -39,20 +35,19 @@ export default function FluidBackground() {
     }
   }, [vh])
 
-  // Only animate panels that are near the screen
   useEffect(() => {
     const root = ref.current
     if (!root) return
-    const panels = root.querySelectorAll('.fg-panel')
+    const blobs = root.querySelectorAll('.sc')
     if (!('IntersectionObserver' in window)) {
-      panels.forEach((p) => p.classList.add('is-near'))
+      blobs.forEach((b) => b.classList.add('is-near'))
       return
     }
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.target.classList.toggle('is-near', e.isIntersecting)),
       { rootMargin: '60% 0px 60% 0px' }
     )
-    panels.forEach((p) => io.observe(p))
+    blobs.forEach((b) => io.observe(b))
     return () => io.disconnect()
   }, [count])
 
@@ -61,18 +56,17 @@ export default function FluidBackground() {
       {Array.from({ length: count }, (_, i) => (
         <div
           key={i}
-          className="fg-panel"
+          className={`sc ${i % 2 === 0 ? 'sc-right' : 'sc-left'}`}
           style={{
-            top: `${i * vh * PANEL_RATIO}px`,
-            height: `${vh * PANEL_RATIO}px`,
-            '--fg-d': `${-i * 9}s`,
+            top: `${vh * 1.2 + i * vh * SPACING}px`,
+            '--d': `min(clamp(640px, 180vw, 1250px), ${Math.round(vh * 0.9)}px)`,
+            '--sc-d': `${-i * 5}s`,
           }}
         >
-          <span className="fg fg-1" />
-          <span className="fg fg-2" />
-          <span className="fg fg-3" />
-          <span className="fg fg-4" />
-          <span className="fg fg-5" />
+          <span className="sc-f sc-f1" />
+          <span className="sc-f sc-f2" />
+          <span className="sc-f sc-f3" />
+          <span className="sc-f sc-f4" />
         </div>
       ))}
     </div>

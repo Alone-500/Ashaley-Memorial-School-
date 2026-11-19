@@ -1,30 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Soft semicircles on the page edges (main site only). One is in view at a
-// time, they alternate right / left, scroll with the page, and repeat down to
-// the end of the page. Each one is built from three stacked layers (gold,
-// orange, purple) animated with transform/opacity only, which runs smoothly
-// on older phones and doesn't depend on newer CSS features.
-export default function EdgeGlow() {
+// Fluid gradient background (main site only). It is part of the page, so it
+// scrolls with the content, and the same set of five independently animated
+// gradient layers repeats in "panels" down the whole page height. Each panel
+// starts at a different point of the animation so neighbours never look alike.
+// All the motion is CSS (see "Fluid gradient background" in index.css); the
+// script only counts how many panels the page needs and pauses the ones that
+// are far off-screen, to keep phones fast.
+const PANEL_RATIO = 1.6 // panel height = 1.6 x the screen height
+
+export default function FluidBackground() {
   const ref = useRef(null)
-  const [count, setCount] = useState(4)
+  const [count, setCount] = useState(6)
   const [vh, setVh] = useState(() => (typeof window === 'undefined' ? 800 : window.innerHeight))
 
+  // How many panels does the page need? (re-measured as content loads/resizes)
   useEffect(() => {
-    const el = ref.current
-    const parent = el && el.parentElement
+    const parent = ref.current && ref.current.parentElement
     if (!parent) return
 
     let lastWidth = window.innerWidth
     const update = () => {
-      // Ignore height-only changes (mobile address bar showing/hiding)
-      // so the semicircles don't jump while scrolling.
+      // Ignore height-only changes (mobile address bar) so nothing jumps while scrolling.
       if (window.innerWidth !== lastWidth) {
         lastWidth = window.innerWidth
         setVh(window.innerHeight)
       }
-      const spacing = vh * 1.5
-      setCount(Math.max(1, Math.ceil((parent.scrollHeight - vh * 0.7) / spacing)))
+      setCount(Math.max(1, Math.ceil(parent.scrollHeight / (vh * PANEL_RATIO))))
     }
 
     update()
@@ -37,17 +39,40 @@ export default function EdgeGlow() {
     }
   }, [vh])
 
+  // Only animate panels that are near the screen
+  useEffect(() => {
+    const root = ref.current
+    if (!root) return
+    const panels = root.querySelectorAll('.fg-panel')
+    if (!('IntersectionObserver' in window)) {
+      panels.forEach((p) => p.classList.add('is-near'))
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('is-near', e.isIntersecting)),
+      { rootMargin: '100% 0px 100% 0px' }
+    )
+    panels.forEach((p) => io.observe(p))
+    return () => io.disconnect()
+  }, [count])
+
   return (
     <div ref={ref} className="edge-glow" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
         <div
           key={i}
-          className={`edge-glow__blob ${i % 2 === 0 ? 'is-right' : 'is-left'}`}
-          style={{ top: `${vh * 1.2 + i * vh * 1.5}px`, '--d': `min(clamp(420px, 116vw, 1040px), ${Math.round(vh * 0.92)}px)` }}
+          className="fg-panel"
+          style={{
+            top: `${i * vh * PANEL_RATIO}px`,
+            height: `${vh * PANEL_RATIO}px`,
+            '--fg-d': `${-i * 9}s`,
+          }}
         >
-          <span className="eg-layer eg-gold" />
-          <span className="eg-layer eg-orange" />
-          <span className="eg-layer eg-purple" />
+          <span className="fg fg-1" />
+          <span className="fg fg-2" />
+          <span className="fg fg-3" />
+          <span className="fg fg-4" />
+          <span className="fg fg-5" />
         </div>
       ))}
     </div>

@@ -28,8 +28,92 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Karla:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/crest.png" />
+
+  <!-- Loading screen styles (inline so the screen shows instantly, before the app downloads) -->
+  <style>
+    html.al-lock { overflow: hidden; }
+    #app-loader {
+      position: fixed; inset: 0; z-index: 2147483000;
+      display: flex; align-items: center; justify-content: center;
+      background:
+        radial-gradient(60vmax 60vmax at 50% 45%, rgba(227, 216, 246, .20), rgba(227, 216, 246, 0) 62%),
+        linear-gradient(160deg, #512898 0%, #3a1d73 45%, #152458 100%);
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #app-loader.al-hide { opacity: 0; visibility: hidden; }
+    #app-loader .al-wrap { position: relative; width: min(64vw, 300px); aspect-ratio: 1; }
+    #app-loader .al-badge {
+      position: absolute; left: 50%; top: 50%;
+      height: 66%; width: auto; max-width: 80%; object-fit: contain;
+      transform: translate(-50%, -50%);
+      animation: al-pop .7s ease-out both;
+      filter: drop-shadow(0 8px 22px rgba(10, 8, 40, .45));
+    }
+    #app-loader svg.al-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #app-loader .al-spin-a { transform-origin: 50% 50%; animation: al-spin 1.7s linear infinite; }
+    #app-loader .al-spin-b { transform-origin: 50% 50%; animation: al-spin 2.6s linear infinite reverse; }
+    @keyframes al-spin { to { transform: rotate(360deg); } }
+    @keyframes al-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(.86); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+    /* The loader is feedback, not decoration: with "reduce motion" on it still turns, just more slowly
+       (this beats the site-wide rule that would otherwise freeze it). */
+    @media (prefers-reduced-motion: reduce) {
+      #app-loader .al-spin-a { animation-duration: 4s !important; animation-iteration-count: infinite !important; }
+      #app-loader .al-spin-b { animation-duration: 6s !important; animation-iteration-count: infinite !important; }
+    }
+  </style>
+  <noscript><style>#app-loader { display: none !important; } html.al-lock { overflow: auto; }</style></noscript>
 </head>
 <body>
+  <!-- Purple loading screen: the school badge with rings turning around it -->
+  <div id="app-loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="al-wrap">
+      <svg class="al-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="al-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F4C95A" /><stop offset="1" stop-color="#FF9A4D" />
+          </linearGradient>
+          <linearGradient id="al-lav" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E3D8F6" /><stop offset="1" stop-color="#7B41E0" />
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1" />
+        <g class="al-spin-a">
+          <circle cx="50" cy="50" r="48" fill="none" stroke="url(#al-gold)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="86 216" />
+          <circle cx="50" cy="50" r="48" fill="none" stroke="url(#al-lav)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 268" stroke-dashoffset="-150" />
+        </g>
+        <g class="al-spin-b">
+          <circle cx="50" cy="50" r="43" fill="none" stroke="#E3D8F6" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="62 208" />
+          <circle cx="50" cy="50" r="43" fill="none" stroke="url(#al-gold)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="22 248" stroke-dashoffset="-140" />
+        </g>
+      </svg>
+      <img class="al-badge" src="/crest.png" alt="" />
+    </div>
+  </div>
+  <script>
+    (function () {
+      var loader = document.getElementById('app-loader');
+      if (!loader) return;
+      document.documentElement.classList.add('al-lock');
+      var start = Date.now(), MIN = 1200, MAX = 10000, done = false;
+      function hide() {
+        if (done) return; done = true;
+        loader.classList.add('al-hide');
+        document.documentElement.classList.remove('al-lock');
+        setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 800);
+      }
+      function ready() {
+        var root = document.getElementById('root');
+        return document.readyState === 'complete' && root && root.childElementCount > 0;
+      }
+      (function check() {
+        var t = Date.now() - start;
+        if ((ready() && t >= MIN) || t >= MAX) hide(); else setTimeout(check, 80);
+      })();
+    })();
+  </script>
+
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

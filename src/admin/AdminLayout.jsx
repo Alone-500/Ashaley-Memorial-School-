@@ -81,7 +81,7 @@ export default function AdminLayout() {
           >
             Menu
           </button>
-          <img src="/crest.png" alt="" className="h-10 w-auto shrink-0 [filter:drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_0_1.5px_#fff)]" />
+          <img src="/crest.png" alt="" className="h-10 w-auto shrink-0" />
           <div className="font-display font-bold truncate">Admin Panel</div>
         </div>
         <button onClick={signOut} className="shrink-0 rounded-full border border-white/40 px-4 py-2 text-sm font-bold">

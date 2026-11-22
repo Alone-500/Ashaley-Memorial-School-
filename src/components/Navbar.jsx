@@ -75,7 +75,7 @@ export default function Navbar() {
   return (
     <>
       {/* Semi-transparent, taller header */}
-      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-[rgba(81,40,152,.12)] shadow-[0_4px_24px_rgba(81,40,152,.06)]">
+      <header className="sticky top-0 z-50 bg-white/[.42] backdrop-blur-lg border-b border-[rgba(81,40,152,.12)] shadow-[0_4px_24px_rgba(81,40,152,.06)]">
         <nav className="container-sk min-h-[104px] lg:min-h-[120px] flex items-center justify-between gap-4">
           {brand(false)}
 

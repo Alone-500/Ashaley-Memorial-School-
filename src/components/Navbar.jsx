@@ -60,9 +60,7 @@ export default function Navbar() {
       <img
         src="/crest.png"
         alt="Ashaley Memorial School Complex crest"
-        className={`h-12 w-auto sm:h-14 lg:h-16 object-contain shrink-0 ${
-          light ? '[filter:drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_0_1.5px_#fff)]' : ''
-        }`}
+        className="h-12 w-auto sm:h-14 lg:h-16 object-contain shrink-0"
       />
       <span
         className={`font-serif font-semibold text-[16px] sm:text-[19px] leading-[1.15] tracking-tight min-w-0 ${

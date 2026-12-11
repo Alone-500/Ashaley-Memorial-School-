@@ -46,8 +46,15 @@ export default function Classes() {
     supabase.from('profiles').select('id, full_name').eq('role', 'teacher').order('full_name').then(({ data }) => data && setTeachers(data))
   }, [])
 
-  // Same level + same academic year (ignoring spaces, capitals and - or / between the years) = the same class
-  const classKey = (c) => `${c.class_level_id}|${(c.academic_year || '').replace(/[^0-9a-z]/gi, '').toLowerCase()}`
+  // Same level + same academic year = the same class. The year is compared by its starting year
+  // (the first 4 digits), so "2026-2027", "2026/2027", "2026 / 2027" and typos like "2026/20207"
+  // all count as 2026. If there are no 4 digits at all, the text itself is compared.
+  const yearKey = (y) => {
+    const text = (y || '').trim()
+    const start = text.match(/\d{4}/)
+    return start ? start[0] : text.replace(/[^0-9a-z]/gi, '').toLowerCase()
+  }
+  const classKey = (c) => `${c.class_level_id}|${yearKey(c.academic_year)}`
   const keyCounts = {}
   ;(classes || []).forEach((c) => { keyCounts[classKey(c)] = (keyCounts[classKey(c)] || 0) + 1 })
   const isDuplicate = (c) => keyCounts[classKey(c)] > 1

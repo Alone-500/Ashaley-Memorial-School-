@@ -136,7 +136,7 @@ function TeacherCard({ teacher, classes, subjects, expanded, onToggle }) {
             {subjectAssignments.length === 0 && <p className="text-base mb-2">No subjects assigned yet.</p>}
             <div className="space-y-2 mb-3">
               {subjectAssignments.map((a) => (
-                <div key={`${a.subject_id}-${a.class_id}`} className="flex items-center justify-between bg-cream/40 border border-violet rounded-md p-2">
+                <div key={`${a.subject_id}-${a.class_id}`} className="flex items-center justify-between bg-lavender/40 border border-violet rounded-md p-2">
                   <span className="text-base">{a.subjects?.name} — {a.classes?.class_levels?.name}</span>
                   <button onClick={() => removeAssignment(a.subject_id, a.class_id)} className="text-violet-deep font-bold underline text-sm">
                     Remove

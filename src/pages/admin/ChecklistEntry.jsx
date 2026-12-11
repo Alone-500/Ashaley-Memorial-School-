@@ -191,7 +191,7 @@ function ChecklistStudentRow({ student, categories, term, academicYear, expanded
     ? 'bg-violet text-white'
     : completion === 0
       ? 'bg-white border-2 border-violet text-violet-deep'
-      : 'bg-cream text-violet-deep'
+      : 'bg-lavender text-violet-deep'
 
   return (
     <div className="plain-card">

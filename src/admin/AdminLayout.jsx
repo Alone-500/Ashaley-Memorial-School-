@@ -69,25 +69,27 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
-      <header className="bg-violet-deep text-white px-5 py-4 flex items-center justify-between print:hidden">
-        <div className="flex items-center gap-3">
+    <div className="admin-skin min-h-screen flex flex-col">
+      <header
+        className="text-white px-5 py-4 flex items-center justify-between gap-3 print:hidden rounded-b-3xl shadow-[0_10px_30px_rgba(81,40,152,.25)]"
+        style={{ background: 'linear-gradient(120deg,#7B41E0 0%,#512898 45%,#152458 100%)' }}
+      >
+        <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={() => setDrawerOpen(true)}
-            aria-label="Open menu"
-            className="text-2xl leading-none font-bold px-1"
+            className="shrink-0 rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm font-bold"
           >
-            ☰
+            Menu
           </button>
-          <img src="/crest.png" alt="" className="w-9 h-9" />
-          <div className="font-display font-bold">Admin Panel</div>
+          <img src="/crest.png" alt="" className="h-10 w-auto shrink-0" />
+          <div className="font-display font-bold truncate">Admin Panel</div>
         </div>
-        <button onClick={signOut} className="text-sm font-bold underline">
+        <button onClick={signOut} className="shrink-0 rounded-full border border-white/40 px-4 py-2 text-sm font-bold">
           Log Out
         </button>
       </header>
 
-      <div className="px-5 py-2 bg-cream text-violet-deep text-sm font-bold print:hidden">
+      <div className="mx-5 mt-4 px-4 py-2 rounded-full bg-lavender text-violet-deep text-sm font-bold self-start print:hidden">
         Logged in as {profile?.full_name} · {profile?.role}
       </div>
 
@@ -95,19 +97,22 @@ export default function AdminLayout() {
       {drawerOpen && (
         <div
           onClick={closeDrawer}
-          className="fixed inset-0 bg-black/40 z-40"
+          className="fixed inset-0 bg-[#152458]/50 backdrop-blur-[2px] z-40"
         />
       )}
 
       {/* Slide-out drawer */}
       <div
-        className={`fixed top-0 left-0 h-full w-[85%] max-w-xs bg-white z-50 shadow-lg transform transition-transform duration-200 overflow-y-auto print:hidden ${
+        className={`fixed top-0 left-0 h-full w-[85%] max-w-xs bg-white z-50 shadow-2xl rounded-r-3xl transform transition-transform duration-200 overflow-y-auto print:hidden ${
           drawerOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="bg-violet-deep text-white px-5 py-4 flex items-center justify-between">
+        <div
+          className="text-white px-5 py-4 flex items-center justify-between rounded-tr-3xl"
+          style={{ background: 'linear-gradient(120deg,#7B41E0 0%,#512898 55%,#152458 100%)' }}
+        >
           <span className="font-display font-bold">Menu</span>
-          <button onClick={closeDrawer} aria-label="Close menu" className="text-2xl leading-none font-bold">✕</button>
+          <button onClick={closeDrawer} className="rounded-full border border-white/40 px-4 py-1.5 text-sm font-bold">Close</button>
         </div>
 
         <NavLink
@@ -115,7 +120,7 @@ export default function AdminLayout() {
           end
           onClick={closeDrawer}
           className={({ isActive }) =>
-            `block px-5 py-3 font-bold text-base border-b border-cream ${isActive ? 'bg-violet text-white' : 'text-violet-deep'}`
+            `block px-5 py-3 font-bold text-base border-b border-lavender ${isActive ? 'bg-gradient-to-r from-violet to-violet-deep text-white' : 'text-violet-deep'}`
           }
         >
           Dashboard
@@ -124,13 +129,13 @@ export default function AdminLayout() {
         {visibleCategories.map((cat) => {
           const isExpanded = expandedCategory === cat.name
           return (
-            <div key={cat.name} className="border-b border-cream">
+            <div key={cat.name} className="border-b border-lavender">
               <button
                 onClick={() => setExpandedCategory(isExpanded ? null : cat.name)}
                 className="w-full flex items-center justify-between px-5 py-3 font-bold text-base text-violet-deep"
               >
                 {cat.name}
-                <span className="text-sm">{isExpanded ? '▲' : '▼'}</span>
+                <span className="text-xs font-bold text-sk-teal">{isExpanded ? 'Hide' : 'Show'}</span>
               </button>
               {isExpanded && (
                 <div className="pb-2">
@@ -140,7 +145,7 @@ export default function AdminLayout() {
                       to={item.to}
                       onClick={closeDrawer}
                       className={({ isActive }) =>
-                        `block pl-8 pr-5 py-2.5 text-base ${isActive ? 'bg-cream font-bold text-violet-deep' : 'text-ink'}`
+                        `block pl-8 pr-5 py-2.5 text-base ${isActive ? 'bg-lavender font-bold text-violet-deep' : 'text-ink'}`
                       }
                     >
                       {item.label}

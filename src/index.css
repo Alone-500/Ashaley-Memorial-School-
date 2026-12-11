@@ -5,6 +5,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 130px;
+  }
+  html, body {
+    overflow-x: clip;
   }
   body {
     @apply bg-white text-ink font-body;
@@ -19,7 +23,7 @@
   }
   /* Visible keyboard focus everywhere — important for accessibility */
   :focus-visible {
-    outline: 3px solid #443868;
+    outline: 3px solid #0A7577;
     outline-offset: 3px;
   }
   /* Respect reduced-motion preference */
@@ -51,52 +55,297 @@
 }
 
 @layer components {
-  /* Buttons: pill-shaped, per the reference UI direction */
   .btn-solid {
-    @apply inline-flex items-center justify-center gap-2 text-center bg-violet text-white font-bold py-3.5 px-6 rounded-full border-2 border-violet hover:bg-violet-deep hover:border-violet-deep transition-colors;
+    @apply inline-block text-center text-white font-bold py-4 px-6 rounded-full border-2 border-transparent transition-all;
+    background: linear-gradient(135deg, #7B41E0 0%, #512898 58%, #3a1d73 100%);
+    box-shadow: 0 8px 20px rgba(81, 40, 152, .22);
   }
+  .btn-solid:hover { filter: brightness(1.08); transform: translateY(-1px); }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 text-center bg-transparent text-white font-bold py-3.5 px-6 rounded-full border-2 border-white/70 hover:bg-white hover:text-violet-deep transition-colors;
+    @apply inline-block text-center bg-white text-violet-deep font-bold py-4 px-6 rounded-full border-2 border-[#cdbfe8] hover:bg-lavender transition-colors;
   }
-  .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-2 text-center bg-white text-violet-deep font-bold py-3.5 px-6 rounded-full border-2 border-violet-deep hover:bg-violet-deep hover:text-white transition-colors;
-  }
-
-  /* Cards: soft shadow instead of a heavy border, rounded-2xl throughout */
   .plain-card {
-    @apply bg-white border border-violet/15 shadow-sm rounded-2xl p-5;
+    @apply bg-white rounded-3xl p-5 border border-[rgba(81,40,152,.12)];
+    box-shadow: 0 10px 32px rgba(81, 40, 152, .08);
   }
-  .feature-card {
-    @apply bg-white border border-violet/15 shadow-sm rounded-2xl p-6 transition-shadow hover:shadow-md;
-  }
-  .icon-badge {
-    @apply inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cream text-violet-deep mb-4;
-  }
-
   .eyebrow {
-    @apply inline-block text-sm font-bold uppercase tracking-wide text-violet-deep bg-cream py-1.5 px-3 rounded-full mb-4;
+    @apply inline-block text-sm font-bold uppercase tracking-wide text-violet-deep bg-lavender py-1.5 px-3 rounded-full mb-4;
   }
-  .eyebrow-light {
-    @apply inline-block text-sm font-bold uppercase tracking-wide text-cream border border-cream/60 py-1.5 px-3 rounded-full mb-4;
-  }
-
   .page-section {
     @apply px-5 py-10 md:px-10 md:py-14 max-w-5xl mx-auto;
   }
-
-  /* Full-bleed page/hero banner with a photo + dark overlay, matching
-     the reference site's hero treatment on every page, not just Home. */
-  .hero-banner {
-    @apply relative bg-violet-deep bg-cover bg-center text-white;
-  }
-  .hero-overlay {
-    @apply absolute inset-0 bg-gradient-to-b from-violet-deep/80 via-violet-deep/70 to-violet-deep/90;
-  }
-  .hero-content {
-    @apply relative px-5 py-14 md:px-10 md:py-20 max-w-5xl mx-auto;
-  }
-
   .input {
-    @apply w-full text-lg border-2 border-violet/40 rounded-xl py-3 px-4 bg-white text-ink focus:border-violet;
+    @apply w-full text-lg border-2 border-[#cdbfe8] rounded-2xl py-3 px-4 bg-white text-ink;
   }
+  .input:focus { border-color: #512898; outline: 3px solid #cfe9ea; outline-offset: 0; }
 }
+
+/* ------------------------------------------------------------------
+   Public website skin (scoped to .site so the admin panel is untouched)
+   ------------------------------------------------------------------ */
+@layer components {
+  .site {
+    --sk-ink: #242831;
+    --sk-soft: #4a4f5c;
+    --sk-purple: #512898;
+    --sk-dark: #152458;
+    --sk-mid: #7B41E0;
+    --sk-lilac: #E3D8F6;
+    --sk-teal: #0A7577;
+    --sk-gold: #F4C95A;
+    --sk-gray: #EEF0F5;
+    --sk-line: rgba(81, 40, 152, 0.15);
+    position: relative;
+    isolation: isolate;
+    background: #fff;
+    color: var(--sk-ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .site h1, .site h2, .site h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    color: var(--sk-ink);
+    letter-spacing: -0.03em;
+  }
+  .site { overflow-x: clip; max-width: 100%; }
+  .site img, .site iframe { max-width: 100%; }
+
+  .site :focus-visible { outline: 3px solid #0A7577; outline-offset: 4px; }
+  .site ::selection { background: #cfe9ea; color: var(--sk-dark); }
+
+  .site .container-sk { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+  @media (min-width: 768px) { .site .container-sk { width: min(1180px, calc(100% - 64px)); } }
+  @media (min-width: 1200px) { .site .container-sk { width: min(1180px, calc(100% - 96px)); } }
+
+  .site .sk-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font: 800 10px/1.3 Manrope, sans-serif; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--sk-teal); background: none; padding: 0; margin: 0;
+  }
+  .site .sk-eyebrow::before { content: ""; width: 27px; height: 1px; background: currentColor; }
+  .site .sk-eyebrow-light { color: var(--sk-gold); }
+
+  .site .sk-btn {
+    display: inline-flex; justify-content: center; align-items: center; gap: 22px;
+    min-height: 52px; padding: 0 28px; border: 1px solid transparent; border-radius: 999px;
+    background: linear-gradient(135deg, #7B41E0 0%, #512898 55%, #2a1565 100%); color: #fff;
+    box-shadow: 0 10px 24px rgba(81, 40, 152, .25); text-decoration: none; text-align: center;
+    font: 700 12px/1 Manrope, sans-serif; letter-spacing: .03em; cursor: pointer;
+    transition: background .25s, transform .25s, border-color .25s, color .25s;
+  }
+  .site .sk-btn:hover { background: linear-gradient(135deg, #8d57ee 0%, #5f31b8 55%, #3a1d73 100%); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(81, 40, 152, .32); }
+  .site .sk-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+  .site .sk-btn-outline { background: #fff; color: var(--sk-purple); border-color: #cdbfe8; box-shadow: none; }
+  .site .sk-btn-outline:hover { background: var(--sk-lilac); color: var(--sk-dark); border-color: #b4a0e6; box-shadow: none; }
+  .site .sk-btn-light { background: #fff; color: var(--sk-dark); border-color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .2); }
+  .site .sk-btn-light:hover { background: var(--sk-lilac); }
+  .site .sk-btn-ghost { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .55); box-shadow: none; backdrop-filter: blur(4px); }
+  .site .sk-btn-ghost:hover { background: rgba(255, 255, 255, .2); }
+
+  .site .sk-textlink {
+    display: inline-flex; align-items: center; gap: 14px; color: var(--sk-purple);
+    font: 800 12px Manrope, sans-serif; text-decoration: none;
+    border-bottom: 1px solid #aa93b4; padding: 7px 0; background: none; cursor: pointer;
+  }
+  .site .sk-textlink span { transition: transform .25s; }
+  .site .sk-textlink:hover span { transform: translateX(5px); }
+
+  .site .sk-section { padding: 72px 0; }
+  @media (min-width: 768px) { .site .sk-section { padding: 96px 0; } }
+  .site .sk-title {
+    margin: 16px 0 0; font: 500 clamp(36px, 4.6vw, 62px)/1.05 'Playfair Display', Georgia, serif;
+    letter-spacing: -.05em;
+  }
+  .site .sk-title em { color: var(--sk-mid); font-weight: 400; }
+  .site .sk-lead { color: var(--sk-soft); font-size: 16px; line-height: 1.8; }
+
+  .site .sk-card {
+    background: #fff; border: 1px solid rgba(81, 40, 152, .1); border-radius: 24px; padding: 28px;
+    box-shadow: 0 10px 36px rgba(81, 40, 152, .08);
+  }
+  .site a.sk-card { display: block; text-decoration: none; transition: transform .3s, box-shadow .3s; }
+  .site a.sk-card:hover { transform: translateY(-4px); box-shadow: 0 22px 54px rgba(81, 40, 152, .18); }
+
+  .site .sk-input {
+    width: 100%; min-height: 52px; padding: 12px 16px; background: #fff; color: var(--sk-ink);
+    border: 1px solid #cdbfe8; border-radius: 14px; font: 400 16px 'DM Sans', sans-serif;
+  }
+  .site .sk-input:focus { border-color: var(--sk-purple); outline: 3px solid #cfe9ea; outline-offset: 0; }
+  .site .sk-label { display: block; font: 800 11px Manrope, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--sk-teal); margin-bottom: 8px; }
+
+  .site .sk-chip {
+    border: 1px solid #ddd2f3; border-radius: 999px; padding: 8px 16px; color: var(--sk-purple);
+    font: 700 11px Manrope, sans-serif; background: linear-gradient(180deg, #fff, #F3EEFC);
+  }
+
+  /* soft purple wash for alternating sections */
+  .site .sk-tint { background: linear-gradient(180deg, rgba(243, 238, 252, 0) 0%, rgba(243, 238, 252, .5) 50%, rgba(243, 238, 252, 0) 100%); }
+  .site .sk-gradient-panel { background: linear-gradient(135deg, #7B41E0 0%, #512898 50%, #152458 100%); color: #fff; }
+}
+
+/* ------------------------------------------------------------------
+   Admin panel skin: white with soft, static purple gradients (no animation)
+   ------------------------------------------------------------------ */
+.admin-skin {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(800px 480px at 100% 0%, rgba(123, 65, 224, .12), transparent 62%),
+    radial-gradient(700px 480px at 0% 45%, rgba(227, 216, 246, .6), transparent 62%),
+    #fff;
+  background-repeat: no-repeat;
+}
+@media print {
+  .admin-skin { background: #fff; }
+}
+
+/* ------------------------------------------------------------------
+   Edge semicircles (main site only) - components/EdgeGlow.jsx
+   White page. Soft semicircles sit on the left and right edges, alternating,
+   one in view at a time; they scroll with the page and repeat to its end.
+   Inside each semicircle four colour fields (violet, lavender, orange, gold,
+   all from the existing palette) drift, stretch, rotate and breathe on
+   different cycles, so the colours flow into each other like a fluid gradient
+   and blend into pink / peach where they overlap. Only transform and opacity
+   are animated. The container clips everything, so nothing can overflow.
+   ------------------------------------------------------------------ */
+.edge-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  --fg-slow: 1;   /* animation slow-down factor (1 = normal speed) */
+}
+.edge-glow .sc {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  margin-top: calc(var(--d) / -2);       /* centre the circle on its "top" position */
+  border-radius: 50%;
+  overflow: hidden;
+  /* soft edge: solid in the middle, fading out toward the rim */
+  -webkit-mask-image: radial-gradient(closest-side, #000 66%, rgba(0, 0, 0, 0) 100%);
+          mask-image: radial-gradient(closest-side, #000 66%, rgba(0, 0, 0, 0) 100%);
+}
+/* the circle's centre sits on the screen edge, so only a semicircle shows */
+.edge-glow .sc-right { right: calc(var(--d) / -2); }
+.edge-glow .sc-left  { left:  calc(var(--d) / -2); transform: scaleX(-1); }   /* mirrored copy */
+/* semicircles far from the screen are paused and hidden to save the GPU */
+.edge-glow .sc:not(.is-near) .sc-f { animation-play-state: paused; visibility: hidden; }
+
+.edge-glow .sc-f {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation-delay: var(--sc-d, 0s);
+}
+/* violet field */
+.edge-glow .sc-f1 {
+  width: 98%; height: 98%; left: -10%; top: -6%;
+  background: radial-gradient(closest-side, rgba(123, 65, 224, .70) 0%, rgba(123, 65, 224, .52) 40%, rgba(123, 65, 224, .22) 72%, rgba(123, 65, 224, 0) 100%);
+  animation: sc-1 calc(7s * var(--fg-slow)) ease-in-out infinite;
+}
+/* lavender / violet band */
+.edge-glow .sc-f2 {
+  width: 96%; height: 54%; left: -4%; top: 38%;
+  background: radial-gradient(closest-side, rgba(123, 65, 224, .42) 0%, rgba(227, 216, 246, .78) 50%, rgba(227, 216, 246, 0) 100%);
+  animation: sc-2 calc(11s * var(--fg-slow)) ease-in-out infinite;
+}
+/* orange field */
+.edge-glow .sc-f3 {
+  width: 78%; height: 78%; left: -6%; top: 30%;
+  background: radial-gradient(closest-side, rgba(255, 154, 77, .54) 0%, rgba(255, 154, 77, .40) 40%, rgba(244, 201, 90, .18) 72%, rgba(244, 201, 90, 0) 100%);
+  animation: sc-3 calc(8s * var(--fg-slow)) ease-in-out infinite;
+}
+/* gold field */
+.edge-glow .sc-f4 {
+  width: 70%; height: 70%; left: -12%; top: 52%;
+  background: radial-gradient(closest-side, rgba(244, 201, 90, .66) 0%, rgba(244, 201, 90, .50) 40%, rgba(244, 201, 90, .18) 72%, rgba(244, 201, 90, 0) 100%);
+  animation: sc-4 calc(9.5s * var(--fg-slow)) ease-in-out infinite;
+}
+
+/* Translations are in % of each field's own size, so the motion scales with
+   the semicircle on phones, tablets and desktops. Every keyframe set starts and
+   ends in the same state, so each loop is seamless. */
+@keyframes sc-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); opacity: 1; }
+  25%      { transform: translate3d(18%, 22%, 0) scale(1.2, .82) rotate(16deg); opacity: .8; }
+  50%      { transform: translate3d(8%, 52%, 0) scale(.86, 1.22) rotate(-10deg); opacity: 1; }
+  75%      { transform: translate3d(26%, 18%, 0) scale(1.14, .88) rotate(8deg); opacity: .85; }
+}
+@keyframes sc-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg) scale(1, 1); opacity: 1; }
+  33%      { transform: translate3d(22%, -40%, 0) rotate(-2deg) scale(1.25, .75); opacity: .75; }
+  66%      { transform: translate3d(8%, 30%, 0) rotate(-28deg) scale(.85, 1.3); opacity: 1; }
+}
+@keyframes sc-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); opacity: 1; }
+  30%      { transform: translate3d(22%, -34%, 0) scale(1.25, .85) rotate(-14deg); opacity: .8; }
+  60%      { transform: translate3d(8%, -52%, 0) scale(.85, 1.25) rotate(10deg); opacity: 1; }
+  80%      { transform: translate3d(28%, -14%, 0) scale(1.1, .92) rotate(-6deg); opacity: .9; }
+}
+@keyframes sc-4 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.9, .9); opacity: .85; }
+  30%      { transform: translate3d(34%, -26%, 0) scale(1.3, 1) rotate(12deg); opacity: 1; }
+  60%      { transform: translate3d(16%, -54%, 0) scale(1, 1.25) rotate(-10deg); opacity: .8; }
+  80%      { transform: translate3d(-4%, -18%, 0) scale(1.12, .92); opacity: 1; }
+}
+
+/* Reduced motion. The project's base styles (top of this file) force EVERY
+   animation to finish instantly when this setting is on, which froze this
+   background on phones that have "Remove animations" or power saving enabled.
+   These rules (higher specificity, also !important) keep the flow running,
+   just slower. Set --fg-slow very large (e.g. 100000) to stop it completely. */
+@media (prefers-reduced-motion: reduce) {
+  .edge-glow { --fg-slow: 1.6; }
+  .edge-glow .sc-f { animation-iteration-count: infinite !important; }
+  .edge-glow .sc-f1 { animation-duration: calc(7s * var(--fg-slow)) !important; }
+  .edge-glow .sc-f2 { animation-duration: calc(11s * var(--fg-slow)) !important; }
+  .edge-glow .sc-f3 { animation-duration: calc(8s * var(--fg-slow)) !important; }
+  .edge-glow .sc-f4 { animation-duration: calc(9.5s * var(--fg-slow)) !important; }
+}
+@media print {
+  .edge-glow { display: none !important; }
+}
+
+/* ------------------------------------------------------------------
+   Floating call button (main site only) - components/CallButton.jsx
+   A round button on phones, a "Call us" pill from tablet size up.
+   ------------------------------------------------------------------ */
+.call-fab {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, #7B41E0 0%, #512898 55%, #3a1d73 100%);
+  border: 2px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 10px 28px rgba(81, 40, 152, .42), 0 0 0 4px rgba(244, 201, 90, .30);
+  font: 800 14px/1 Manrope, system-ui, sans-serif;
+  letter-spacing: .02em;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.call-fab:hover, .call-fab:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(81, 40, 152, .5), 0 0 0 5px rgba(244, 201, 90, .42); }
+.call-fab:active { transform: scale(.96); }
+.call-fab__label { display: none; }
+@media (min-width: 640px) {
+  .call-fab { right: 28px; bottom: 28px; width: auto; padding: 0 24px 0 20px; }
+  .call-fab__label { display: inline; }
+}
+@media print { .call-fab { display: none !important; } }

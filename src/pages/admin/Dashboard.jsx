@@ -123,7 +123,7 @@ function StorageUsage() {
 
       {usage && (
         <>
-          <div className="w-full bg-cream rounded-full h-4 mb-2 overflow-hidden">
+          <div className="w-full bg-lavender rounded-full h-4 mb-2 overflow-hidden">
             <div className="bg-violet h-4 rounded-full transition-all" style={{ width: `${percentUsed}%` }} />
           </div>
           <p className="text-base font-bold mb-4">

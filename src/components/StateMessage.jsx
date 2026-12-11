@@ -3,12 +3,12 @@
 // emptiness" principle: tell people what's happening.
 export default function StateMessage({ type = 'loading', children }) {
   const styles = {
-    loading: 'text-violet-deep',
-    empty: 'text-ink',
-    error: 'text-violet-deep',
+    loading: 'text-sk-mid',
+    empty: 'text-sk-soft',
+    error: 'text-red-800',
   }
   return (
-    <p className={`text-lg py-8 text-center ${styles[type]}`}>
+    <p className={`text-base py-10 text-center ${styles[type]}`}>
       {children}
     </p>
   )

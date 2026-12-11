@@ -10,21 +10,21 @@ export default function Academics() {
   const { content } = useSiteContent(['academics_overview'])
 
   return (
-    <div className="page-section">
-      <h1 className="text-3xl mb-6">Academics</h1>
+    <div className="container-sk sk-section">
+      <h2 className="sk-title !mt-0 mb-8 md:mb-10">Academics</h2>
 
-      <p className="text-lg mb-8 max-w-[65ch]">
+      <p className="sk-lead mb-10 max-w-[65ch]">
         {content.academics_overview ||
           'Ashaley Memorial School Complex offers a full academic journey from Creche through Junior High School (JHS 3), preparing learners for the Basic Education Certificate Examination (BECE) and beyond.'}
       </p>
 
-      <div className="space-y-6">
+      <div className="space-y-5">
         {LEVELS.map((level) => (
-          <div key={level.group} className="plain-card">
-            <h2 className="text-xl mb-3">{level.group}</h2>
-            <div className="flex flex-wrap gap-2">
+          <div key={level.group} className="sk-card md:grid md:grid-cols-[.8fr_1.2fr] md:gap-10 md:items-center">
+            <h2 className="text-[26px] mb-4 md:mb-0">{level.group}</h2>
+            <div className="flex flex-wrap gap-2.5">
               {level.classes.map((c) => (
-                <span key={c} className="bg-cream text-violet-deep font-bold text-base py-1.5 px-3 rounded-full">
+                <span key={c} className="sk-chip">
                   {c}
                 </span>
               ))}

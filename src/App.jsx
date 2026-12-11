@@ -1,13 +1,6 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
-import About from './pages/About'
-import Academics from './pages/Academics'
-import Admissions from './pages/Admissions'
-import News from './pages/News'
-import Events from './pages/Events'
-import Gallery from './pages/Gallery'
-import Contact from './pages/Contact'
 
 import { AuthProvider } from './admin/AuthContext'
 import ProtectedRoute from './admin/ProtectedRoute'
@@ -43,13 +36,13 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/academics" element={<Academics />} />
-          <Route path="/admissions" element={<Admissions />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/events" element={<Events />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/about" element={<Navigate to={{ pathname: '/', hash: '#about' }} replace />} />
+          <Route path="/academics" element={<Navigate to={{ pathname: '/', hash: '#academics' }} replace />} />
+          <Route path="/admissions" element={<Navigate to={{ pathname: '/', hash: '#admissions' }} replace />} />
+          <Route path="/news" element={<Navigate to={{ pathname: '/', hash: '#news' }} replace />} />
+          <Route path="/events" element={<Navigate to={{ pathname: '/', hash: '#events' }} replace />} />
+          <Route path="/gallery" element={<Navigate to={{ pathname: '/', hash: '#gallery' }} replace />} />
+          <Route path="/contact" element={<Navigate to={{ pathname: '/', hash: '#contact' }} replace />} />
         </Route>
 
         <Route path="/admin/login" element={<Login />} />

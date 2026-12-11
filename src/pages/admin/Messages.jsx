@@ -52,13 +52,13 @@ export default function Messages() {
       <h1 className="text-2xl mb-6">Messages</h1>
 
       <div className="flex gap-2 mb-6">
-        <button onClick={() => setTab('inbox')} className={`px-4 py-2 rounded-md font-bold ${tab === 'inbox' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'}`}>
+        <button onClick={() => setTab('inbox')} className={`px-4 py-2 rounded-md font-bold ${tab === 'inbox' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}>
           Inbox {unreadCount > 0 && `(${unreadCount})`}
         </button>
-        <button onClick={() => setTab('sent')} className={`px-4 py-2 rounded-md font-bold ${tab === 'sent' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'}`}>
+        <button onClick={() => setTab('sent')} className={`px-4 py-2 rounded-md font-bold ${tab === 'sent' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}>
           Sent
         </button>
-        <button onClick={() => setTab('compose')} className={`px-4 py-2 rounded-md font-bold ${tab === 'compose' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'}`}>
+        <button onClick={() => setTab('compose')} className={`px-4 py-2 rounded-md font-bold ${tab === 'compose' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}>
           Compose
         </button>
       </div>
@@ -68,7 +68,7 @@ export default function Messages() {
           {inbox === null && <p>Loading…</p>}
           {inbox?.length === 0 && <p>No messages yet.</p>}
           {inbox?.map((m) => (
-            <div key={m.id} className={`plain-card ${!m.read ? 'bg-cream/30' : ''}`}>
+            <div key={m.id} className={`plain-card ${!m.read ? 'bg-lavender/30' : ''}`}>
               <div className="flex items-center justify-between gap-4 mb-2">
                 <span className="font-bold">{m.sender?.full_name}</span>
                 <span className="text-sm text-violet-deep font-bold">

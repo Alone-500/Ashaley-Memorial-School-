@@ -38,7 +38,7 @@ export default function Receipt() {
       <Link to="/admin/finance" className="text-violet-deep underline font-bold print:hidden">← Back to Finance</Link>
 
       <div className="hidden print:flex items-center gap-3 mb-6 mt-4">
-        <img src="/crest.png" alt="" className="w-14 h-14" />
+        <img src="/crest.png" alt="" className="w-14 h-14 object-contain" />
         <div>
           <div className="font-display font-bold text-lg">Ashaley Memorial School Complex</div>
           <div className="text-sm">A205 Mensah Road, Ashaiman</div>
@@ -89,7 +89,7 @@ export default function Receipt() {
 
 function Row({ label, value, bold }) {
   return (
-    <div className="flex justify-between border-b border-cream pb-2">
+    <div className="flex justify-between border-b border-lavender pb-2">
       <span className="font-bold text-violet-deep">{label}</span>
       <span className={bold ? 'font-bold text-lg' : ''}>{value || '—'}</span>
     </div>

@@ -60,9 +60,9 @@ export default function Admissions() {
 
   if (status === 'success') {
     return (
-      <div className="page-section text-center">
-        <h1 className="text-3xl mb-4">Application Received</h1>
-        <p className="text-lg">
+      <div className="container-sk sk-section text-center">
+        <h2 className="sk-title !mt-0 mb-5">Application Received</h2>
+        <p className="sk-lead max-w-[50ch] mx-auto">
           Thank you — the school office has received your application and will contact you soon.
         </p>
       </div>
@@ -70,135 +70,125 @@ export default function Admissions() {
   }
 
   return (
-    <>
-      <section className="hero-banner" style={{ backgroundImage: 'url(/school-building.jpg)' }}>
-        <div className="hero-overlay" />
-        <div className="hero-content">
-          <span className="eyebrow-light">Admissions</span>
-          <h1 className="text-3xl md:text-4xl text-white max-w-[18ch] mb-3">
-            Join the Ashaley Memorial community
-          </h1>
-          <p className="text-white/90 text-lg max-w-[50ch]">
+    <div className="container-sk sk-section">
+      <h2 className="sk-title !mt-0 mb-8 md:mb-10">Admissions</h2>
+
+      {!mode && (
+        <>
+          <p className="sk-lead mb-8 max-w-[60ch]">
             Choose whether you're applying for a child to join the school, or applying to join our staff.
           </p>
-        </div>
-      </section>
-
-      <div className="page-section">
-        {!mode && (
-          <div className="grid sm:grid-cols-2 gap-4 max-w-2xl">
-            <button className="feature-card text-left" onClick={() => setMode('student')}>
-              <h3 className="text-lg mb-2">Apply for a Student</h3>
-              <p className="text-base">Start an admission application for your child.</p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <button className="sk-btn flex-1 min-h-[64px]" onClick={() => setMode('student')}>
+              Apply for a Student
             </button>
-            <button className="feature-card text-left" onClick={() => setMode('staff')}>
-              <h3 className="text-lg mb-2">Apply for Staff Position</h3>
-              <p className="text-base">Apply to join the Ashaley Memorial teaching or support staff.</p>
+            <button className="sk-btn sk-btn-outline flex-1 min-h-[64px]" onClick={() => setMode('staff')}>
+              Apply for Staff Position
             </button>
           </div>
-        )}
+        </>
+      )}
 
-        {mode === 'student' && (
-          <form
-            className="plain-card space-y-5 max-w-xl"
-            onSubmit={(e) => { e.preventDefault(); submitApplication('student', studentForm) }}
-          >
-            <button type="button" className="text-violet-deep underline font-bold" onClick={() => setMode(null)}>
-              ← Back
-            </button>
-            <h2 className="text-2xl">Student Admission Form</h2>
+      {mode === 'student' && (
+        <form
+          className="space-y-5 max-w-xl"
+          onSubmit={(e) => { e.preventDefault(); submitApplication('student', studentForm) }}
+        >
+          <button type="button" className="sk-textlink" onClick={() => setMode(null)}>
+            ← Back
+          </button>
+          <h3 className="text-[clamp(28px,3vw,40px)]">Student Admission Form</h3>
 
-            <Field label="Child's Full Name" required>
-              <input required className="input" value={studentForm.child_name}
-                onChange={(e) => setStudentForm({ ...studentForm, child_name: e.target.value })} />
-            </Field>
+          <Field label="Child's Full Name" required>
+            <input required className="sk-input" value={studentForm.child_name}
+              onChange={(e) => setStudentForm({ ...studentForm, child_name: e.target.value })} />
+          </Field>
 
-            <Field label="Date of Birth" required>
-              <input type="date" required className="input" value={studentForm.dob}
-                onChange={(e) => setStudentForm({ ...studentForm, dob: e.target.value })} />
-            </Field>
+          <Field label="Date of Birth" required>
+            <input type="date" required className="sk-input" value={studentForm.dob}
+              onChange={(e) => setStudentForm({ ...studentForm, dob: e.target.value })} />
+          </Field>
 
-            <Field label="Class Applying For" required>
-              <select required className="input" value={studentForm.class_applying_for}
-                onChange={(e) => setStudentForm({ ...studentForm, class_applying_for: e.target.value })}>
-                <option value="">Select a class</option>
-                {classLevels.map((c) => (
-                  <option key={c.id} value={c.name}>{c.name}</option>
-                ))}
-              </select>
-            </Field>
+          <Field label="Class Applying For" required>
+            <select required className="sk-input" value={studentForm.class_applying_for}
+              onChange={(e) => setStudentForm({ ...studentForm, class_applying_for: e.target.value })}>
+              <option value="">Select a class</option>
+              {classLevels.map((c) => (
+                <option key={c.id} value={c.name}>{c.name}</option>
+              ))}
+            </select>
+          </Field>
 
-            <Field label="Guardian's Full Name" required>
-              <input required className="input" value={studentForm.guardian_name}
-                onChange={(e) => setStudentForm({ ...studentForm, guardian_name: e.target.value })} />
-            </Field>
+          <Field label="Guardian's Full Name" required>
+            <input required className="sk-input" value={studentForm.guardian_name}
+              onChange={(e) => setStudentForm({ ...studentForm, guardian_name: e.target.value })} />
+          </Field>
 
-            <Field label="Guardian's Phone Number" required>
-              <input required type="tel" className="input" value={studentForm.guardian_contact}
-                onChange={(e) => setStudentForm({ ...studentForm, guardian_contact: e.target.value })} />
-            </Field>
+          <Field label="Guardian's Phone Number" required>
+            <input required type="tel" className="sk-input" value={studentForm.guardian_contact}
+              onChange={(e) => setStudentForm({ ...studentForm, guardian_contact: e.target.value })} />
+          </Field>
 
-            <Field label="Home Address">
-              <input className="input" value={studentForm.address}
-                onChange={(e) => setStudentForm({ ...studentForm, address: e.target.value })} />
-            </Field>
+          <Field label="Home Address">
+            <input className="sk-input" value={studentForm.address}
+              onChange={(e) => setStudentForm({ ...studentForm, address: e.target.value })} />
+          </Field>
 
-            {status === 'error' && <p className="text-red-700 font-bold">{errorMsg}</p>}
+          {status === 'error' && <p className="text-red-800 font-bold">{errorMsg}</p>}
 
-            <button type="submit" disabled={status === 'submitting'} className="btn-solid w-full text-lg">
-              {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
-            </button>
-          </form>
-        )}
+          <button type="submit" disabled={status === 'submitting'} className="sk-btn w-full">
+            {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
+          </button>
+        </form>
+      )}
 
-        {mode === 'staff' && (
-          <form
-            className="plain-card space-y-5 max-w-xl"
-            onSubmit={(e) => { e.preventDefault(); submitApplication('staff', staffForm) }}
-          >
-            <button type="button" className="text-violet-deep underline font-bold" onClick={() => setMode(null)}>
-              ← Back
-            </button>
-            <h2 className="text-2xl">Staff Application Form</h2>
+      {mode === 'staff' && (
+        <form
+          className="space-y-5 max-w-xl"
+          onSubmit={(e) => { e.preventDefault(); submitApplication('staff', staffForm) }}
+        >
+          <button type="button" className="sk-textlink" onClick={() => setMode(null)}>
+            ← Back
+          </button>
+          <h3 className="text-[clamp(28px,3vw,40px)]">Staff Application Form</h3>
 
-            <Field label="Full Name" required>
-              <input required className="input" value={staffForm.full_name}
-                onChange={(e) => setStaffForm({ ...staffForm, full_name: e.target.value })} />
-            </Field>
+          <Field label="Full Name" required>
+            <input required className="sk-input" value={staffForm.full_name}
+              onChange={(e) => setStaffForm({ ...staffForm, full_name: e.target.value })} />
+          </Field>
 
-            <Field label="Phone Number" required>
-              <input required type="tel" className="input" value={staffForm.contact}
-                onChange={(e) => setStaffForm({ ...staffForm, contact: e.target.value })} />
-            </Field>
+          <Field label="Phone Number" required>
+            <input required type="tel" className="sk-input" value={staffForm.contact}
+              onChange={(e) => setStaffForm({ ...staffForm, contact: e.target.value })} />
+          </Field>
 
-            <Field label="Position Applying For" required>
-              <input required className="input" placeholder="e.g. Class Teacher, Accountant"
-                value={staffForm.position}
-                onChange={(e) => setStaffForm({ ...staffForm, position: e.target.value })} />
-            </Field>
+          <Field label="Position Applying For" required>
+            <input required className="sk-input" placeholder="e.g. Class Teacher, Accountant"
+              value={staffForm.position}
+              onChange={(e) => setStaffForm({ ...staffForm, position: e.target.value })} />
+          </Field>
 
-            <Field label="Relevant Experience / Qualifications">
-              <textarea rows={4} className="input" value={staffForm.experience}
-                onChange={(e) => setStaffForm({ ...staffForm, experience: e.target.value })} />
-            </Field>
+          <Field label="Relevant Experience / Qualifications">
+            <textarea rows={4} className="sk-input" value={staffForm.experience}
+              onChange={(e) => setStaffForm({ ...staffForm, experience: e.target.value })} />
+          </Field>
 
-            {status === 'error' && <p className="text-red-700 font-bold">{errorMsg}</p>}
+          {status === 'error' && <p className="text-red-800 font-bold">{errorMsg}</p>}
 
-            <button type="submit" disabled={status === 'submitting'} className="btn-solid w-full text-lg">
-              {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
-            </button>
-          </form>
-        )}
-      </div>
-    </>
+          <button type="submit" disabled={status === 'submitting'} className="sk-btn w-full">
+            {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
+          </button>
+        </form>
+      )}
+    </div>
   )
 }
 
 function Field({ label, required, children }) {
   return (
     <label className="block">
-      <span className="block font-bold mb-2 text-ink">
-        {label}{required && <span className="text-violet-deep"> *</span>}
+      <span className="sk-label">
+        {label}{required && <span className="text-sk-purple"> *</span>}
       </span>
       {children}
     </label>

@@ -89,7 +89,7 @@ export default function StudentProfile() {
         {attendance.length === 0 && <p>No attendance recorded yet.</p>}
         <div className="space-y-1">
           {attendance.map((a, i) => (
-            <div key={i} className="flex justify-between text-base border-b border-cream py-1">
+            <div key={i} className="flex justify-between text-base border-b border-lavender py-1">
               <span>{new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
               <span className={`font-bold capitalize ${a.status === 'present' ? 'text-violet-deep' : 'text-red-700'}`}>
                 {a.status}
@@ -105,7 +105,7 @@ export default function StudentProfile() {
           {invoices.length === 0 && <p>No invoices on record.</p>}
           <div className="space-y-3">
             {invoices.map((inv) => (
-              <div key={inv.id} className="border-b border-cream pb-2">
+              <div key={inv.id} className="border-b border-lavender pb-2">
                 <div className="flex justify-between font-bold">
                   <span>{inv.fee_types?.name} — {inv.term} ({inv.academic_year})</span>
                   <span className="capitalize">{inv.status}</span>

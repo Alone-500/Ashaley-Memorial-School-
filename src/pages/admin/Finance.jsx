@@ -15,19 +15,19 @@ export default function Finance() {
       <div className="flex gap-2 mb-6">
         <button
           onClick={() => setTab('invoices')}
-          className={`px-4 py-2 rounded-md font-bold ${tab === 'invoices' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'}`}
+          className={`px-4 py-2 rounded-md font-bold ${tab === 'invoices' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}
         >
           Invoices & Payments
         </button>
         <button
           onClick={() => setTab('fees')}
-          className={`px-4 py-2 rounded-md font-bold ${tab === 'fees' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'}`}
+          className={`px-4 py-2 rounded-md font-bold ${tab === 'fees' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}
         >
           Fee Types
         </button>
         <button
           onClick={() => setTab('expenditures')}
-          className={`px-4 py-2 rounded-md font-bold ${tab === 'expenditures' ? 'bg-violet text-white' : 'bg-cream text-violet-deep'}`}
+          className={`px-4 py-2 rounded-md font-bold ${tab === 'expenditures' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}
         >
           Expenditures
         </button>
@@ -300,7 +300,7 @@ function InvoiceRow({ invoice, expanded, onToggle, onChanged }) {
   }
 
   const statusColor = invoice.status === 'paid' ? 'bg-violet text-white'
-    : invoice.status === 'partial' ? 'bg-cream text-violet-deep'
+    : invoice.status === 'partial' ? 'bg-lavender text-violet-deep'
     : 'bg-white border-2 border-violet text-violet-deep'
 
   return (
@@ -334,7 +334,7 @@ function InvoiceRow({ invoice, expanded, onToggle, onChanged }) {
 
           <div className="space-y-2">
             {payments?.map((p) => (
-              <div key={p.id} className={`flex items-center justify-between border-b border-cream pb-2 ${p.voided ? 'opacity-50' : ''}`}>
+              <div key={p.id} className={`flex items-center justify-between border-b border-lavender pb-2 ${p.voided ? 'opacity-50' : ''}`}>
                 <span className="text-base">
                   GH₵{p.amount} · {p.method.replace('_', ' ')} · {new Date(p.paid_at).toLocaleDateString('en-GB')}
                   {p.voided && <span className="ml-2 font-bold text-violet-deep">(Voided)</span>}
@@ -445,7 +445,7 @@ function ExpendituresTab({ profile }) {
             <div className="flex items-center justify-between gap-4 mb-1">
               <span className="font-bold">{exp.description}</span>
               <span className={`text-sm font-bold py-0.5 px-2 rounded-full capitalize ${
-                exp.status === 'approved' ? 'bg-violet text-white' : exp.status === 'rejected' ? 'bg-red-700 text-white' : 'bg-cream text-violet-deep'
+                exp.status === 'approved' ? 'bg-violet text-white' : exp.status === 'rejected' ? 'bg-red-700 text-white' : 'bg-lavender text-violet-deep'
               }`}>{exp.status}</span>
             </div>
             <div className="text-base mb-1">GH₵{exp.amount} — {exp.category || 'Uncategorized'} — {exp.academic_year}</div>

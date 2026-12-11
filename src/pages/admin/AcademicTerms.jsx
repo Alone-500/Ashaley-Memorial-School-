@@ -54,7 +54,7 @@ export default function AcademicTerms() {
         Sets each term's date range — used to calculate accurate "days present this term" on report cards.
       </p>
 
-      <form onSubmit={saveCurrent} className="plain-card space-y-4 mb-8 max-w-md bg-cream/30">
+      <form onSubmit={saveCurrent} className="plain-card space-y-4 mb-8 max-w-md bg-lavender/30">
         <h2 className="text-xl">Current Term</h2>
         <p className="text-base">This pre-fills the term/year on SBA Entry, Attendance, and Checklist screens.</p>
         <label className="block">

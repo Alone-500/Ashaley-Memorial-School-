@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import { useAuth } from '../../admin/AuthContext'
 
@@ -9,6 +10,7 @@ export default function Dashboard() {
   const [pendingAdmissions, setPendingAdmissions] = useState(null)
   const [pendingApprovals, setPendingApprovals] = useState(null)
   const [finance, setFinance] = useState(null)
+  const [myClasses, setMyClasses] = useState([])
 
   useEffect(() => {
     supabase.from('students').select('id', { count: 'exact', head: true })
@@ -19,6 +21,12 @@ export default function Dashboard() {
     if (profile?.role === 'principal' || profile?.role === 'accountant') {
       supabase.from('applications').select('id', { count: 'exact', head: true }).eq('status', 'pending')
         .then(({ count }) => setPendingAdmissions(count))
+    }
+
+    if (profile?.role === 'teacher') {
+      supabase.from('classes').select('id, academic_year, class_levels(name)')
+        .eq('homeroom_teacher_id', profile.id)
+        .then(({ data }) => setMyClasses(data || []))
     }
 
     if (profile?.role === 'teacher' || profile?.role === 'principal') {
@@ -82,6 +90,18 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
+      {profile?.role === 'teacher' && myClasses.map((c) => (
+        <div key={c.id} className="plain-card mb-4">
+          <p className="text-base mb-3">
+            <span className="font-bold text-violet-deep">{c.class_levels?.name}</span> · {c.academic_year}
+            {' '}— forward your class's report cards to the headmaster, or print them.
+          </p>
+          <Link to={`/admin/classes/${c.id}/report-cards`} className="btn-solid w-full no-underline">
+            Class report cards
+          </Link>
+        </div>
+      ))}
 
       {profile?.role === 'teacher' && (
         <p className="mt-2 text-lg">

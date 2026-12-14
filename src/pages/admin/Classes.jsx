@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import { useAuth } from '../../admin/AuthContext'
 
@@ -233,6 +234,14 @@ export default function Classes() {
                 <div className="text-base">
                   Students: {counts[c.id] || 0}
                 </div>
+                {(canManage || (profile?.role === 'teacher' && c.homeroom_teacher_id === profile.id)) && (
+                  <Link
+                    to={`/admin/classes/${c.id}/report-cards`}
+                    className="mt-2 inline-block text-base font-bold text-violet-deep underline"
+                  >
+                    Report cards
+                  </Link>
+                )}
                 {isDuplicate(c) && (
                   <div className="mt-2">
                     <div className="text-sm font-bold text-red-700">

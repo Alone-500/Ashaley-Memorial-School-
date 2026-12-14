@@ -7,13 +7,16 @@ import { useCurrentTerm } from '../../lib/useCurrentTerm'
 const CRECHE_NURSERY_LEVELS = ['Creche', 'Nursery 1', 'Nursery 2']
 const JHS_LEVELS = ['JHS 1', 'JHS 2', 'JHS 3']
 
-export default function ReportCard() {
-  const { studentId } = useParams()
+// Used on its own (one student, from the URL) and, with `embedded`, inside the
+// class page, where many cards are shown in a stack and printed one per page.
+export default function ReportCard({ studentId: studentIdProp, term: termProp, academicYear: yearProp, embedded = false } = {}) {
+  const params = useParams()
+  const studentId = studentIdProp || params.studentId
   const { profile } = useAuth()
   const [searchParams] = useSearchParams()
   const { academicYear: defaultYear, term: defaultTerm, loading: termLoading } = useCurrentTerm()
-  const [term, setTerm] = useState(searchParams.get('term') || 'Term 1')
-  const [academicYear, setAcademicYear] = useState(searchParams.get('year') || '')
+  const [term, setTerm] = useState(termProp || searchParams.get('term') || 'Term 1')
+  const [academicYear, setAcademicYear] = useState(yearProp || searchParams.get('year') || '')
   const [yearInput, setYearInput] = useState('')
 
   const [student, setStudent] = useState(null)
@@ -181,12 +184,14 @@ export default function ReportCard() {
     [r.class_exercise, r.project_practical, r.group_work, r.class_test_1, r.class_test_2, r.exam_score]
       .every((v) => v !== null))
 
-  const canSubmit = profile?.role === 'teacher' && (!reportCard || reportCard.status === 'pending')
-  const canApprove = profile?.role === 'principal' && reportCard?.status === 'pending'
+  const canSubmit = !embedded && profile?.role === 'teacher' && (!reportCard || reportCard.status === 'pending')
+  const canApprove = !embedded && profile?.role === 'principal' && reportCard?.status === 'pending'
 
   return (
-    <div>
-      <Link to={`/admin/students/${studentId}`} className="text-violet-deep underline font-bold print:hidden">← Back to Student</Link>
+    <div className={embedded ? 'mb-12 pb-8 border-b-4 border-lavender print:mb-0 print:pb-0 print:border-0 print:break-after-page print:last:break-after-auto' : ''}>
+      {!embedded && (
+        <Link to={`/admin/students/${studentId}`} className="text-violet-deep underline font-bold print:hidden">← Back to Student</Link>
+      )}
 
       {/* Only visible when printing — the admin nav/header are hidden then,
           so the printed page needs its own school identification */}
@@ -204,9 +209,11 @@ export default function ReportCard() {
           <p className="text-lg text-violet-deep font-bold mb-1">{classLevelName}</p>
           <p className="text-base mb-6">{term} · {academicYear}</p>
         </div>
-        <button onClick={() => window.print()} className="btn-outline print:hidden whitespace-nowrap">
-          Print / Save as PDF
-        </button>
+        {!embedded && (
+          <button onClick={() => window.print()} className="btn-outline print:hidden whitespace-nowrap">
+            Print / Save as PDF
+          </button>
+        )}
       </div>
 
       {reportCard && (

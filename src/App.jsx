@@ -19,6 +19,7 @@ import PendingApprovals from './pages/admin/PendingApprovals'
 import TeacherAssignments from './pages/admin/TeacherAssignments'
 import ChecklistEntry from './pages/admin/ChecklistEntry'
 import ReportCard from './pages/admin/ReportCard'
+import ClassReportCards from './pages/admin/ClassReportCards'
 import AcademicTerms from './pages/admin/AcademicTerms'
 import Attendance from './pages/admin/Attendance'
 import Finance from './pages/admin/Finance'
@@ -92,6 +93,9 @@ export default function App() {
             <ProtectedRoute allowedRoles={['principal', 'accountant']}><Teachers /></ProtectedRoute>
           } />
           <Route path="classes" element={<Classes />} />
+          <Route path="classes/:classId/report-cards" element={
+            <ProtectedRoute allowedRoles={['teacher', 'principal']}><ClassReportCards /></ProtectedRoute>
+          } />
           <Route path="sba" element={
             <ProtectedRoute allowedRoles={['teacher']}><SbaEntry /></ProtectedRoute>
           } />

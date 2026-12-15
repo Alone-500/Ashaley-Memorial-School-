@@ -71,20 +71,20 @@ export default function AdminLayout() {
   return (
     <div className="admin-skin min-h-screen flex flex-col">
       <header
-        className="text-white px-5 py-4 flex items-center justify-between gap-3 print:hidden rounded-b-3xl shadow-[0_10px_30px_rgba(81,40,152,.25)]"
+        className="text-white px-4 sm:px-5 py-4 flex items-center justify-between gap-2 sm:gap-3 print:hidden rounded-b-3xl shadow-[0_10px_30px_rgba(81,40,152,.25)]"
         style={{ background: 'linear-gradient(120deg,#7B41E0 0%,#512898 45%,#152458 100%)' }}
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={() => setDrawerOpen(true)}
-            className="shrink-0 rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm font-bold"
+            className="shrink-0 rounded-full border border-white/40 bg-white/10 px-3 sm:px-4 py-2 text-sm font-bold"
           >
             Menu
           </button>
-          <img src="/crest.png" alt="" className="h-10 w-auto shrink-0" />
+          <img src="/crest.png" alt="" className="h-9 sm:h-10 w-auto shrink-0" />
           <div className="font-display font-bold truncate">Admin Panel</div>
         </div>
-        <button onClick={signOut} className="shrink-0 rounded-full border border-white/40 px-4 py-2 text-sm font-bold">
+        <button onClick={signOut} className="shrink-0 rounded-full border border-white/40 px-3 sm:px-4 py-2 text-sm font-bold">
           Log Out
         </button>
       </header>

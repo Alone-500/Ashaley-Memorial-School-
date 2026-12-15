@@ -185,7 +185,7 @@ function SignatureUpload({ session }) {
       {currentUrl && (
         <img src={currentUrl} alt="Your signature" className="border-2 border-violet rounded-md mb-4 bg-white" style={{ width: 200, height: 80, objectFit: 'contain' }} />
       )}
-      <input type="file" accept="image/*" onChange={handleFile} disabled={uploading} />
+      <input type="file" accept="image/*" onChange={handleFile} disabled={uploading} className="block w-full max-w-full min-w-0 text-base" />
       {uploading && <p className="text-violet-deep font-bold mt-2">Uploading…</p>}
       {error && <p className="text-red-700 font-bold mt-2">{error}</p>}
     </div>
@@ -243,7 +243,7 @@ function StampUpload() {
       {currentUrl && (
         <img src={currentUrl} alt="School stamp" className="border-2 border-violet rounded-md mb-4 bg-white" style={{ width: 120, height: 120, objectFit: 'contain' }} />
       )}
-      <input type="file" accept="image/*" onChange={handleFile} disabled={uploading} />
+      <input type="file" accept="image/*" onChange={handleFile} disabled={uploading} className="block w-full max-w-full min-w-0 text-base" />
       {uploading && <p className="text-violet-deep font-bold mt-2">Uploading…</p>}
       {error && <p className="text-red-700 font-bold mt-2">{error}</p>}
     </div>

@@ -234,14 +234,14 @@ export default function ClassReportCards() {
           {list.map((s) => {
             const [label, cls] = badge(statusOf(s.id))
             return (
-              <div key={s.id} className="plain-card !py-3 flex items-center justify-between gap-3">
-                <div>
+              <div key={s.id} className="plain-card !py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+                <div className="min-w-0">
                   <div className="font-bold">{s.full_name}</div>
                   {usesSba && statusOf(s.id) !== 'approved' && (
                     <div className="text-sm">{scored[s.id] ? 'All subjects scored' : 'Some subjects not fully scored'}</div>
                   )}
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                   <span className={`text-sm font-bold py-1 px-3 rounded-full ${cls}`}>{label}</span>
                   <Link
                     to={`/admin/students/${s.id}/report-card?term=${encodeURIComponent(term)}&year=${encodeURIComponent(year)}`}

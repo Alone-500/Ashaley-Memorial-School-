@@ -225,8 +225,8 @@ export default function Classes() {
       <div className="space-y-3">
         {classes?.map((c) => (
           <div key={c.id} className="plain-card">
-            <div className="flex items-start justify-between gap-3">
-              <div>
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div className="min-w-0">
                 <div className="font-bold text-lg">{c.class_levels?.name} · {c.academic_year}</div>
                 <div className="text-base">
                   Teacher: {c.profiles?.full_name || 'Unassigned'}

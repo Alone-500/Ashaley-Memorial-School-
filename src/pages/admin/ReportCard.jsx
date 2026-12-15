@@ -203,14 +203,14 @@ export default function ReportCard({ studentId: studentIdProp, term: termProp, a
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-4 mt-4 print:mt-0">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 mt-4 print:mt-0">
+        <div className="min-w-0">
           <h1 className="text-2xl mb-1">{student.full_name}</h1>
           <p className="text-lg text-violet-deep font-bold mb-1">{classLevelName}</p>
-          <p className="text-base mb-6">{term} · {academicYear}</p>
+          <p className="text-base mb-2 sm:mb-6">{term} · {academicYear}</p>
         </div>
         {!embedded && (
-          <button onClick={() => window.print()} className="btn-outline print:hidden whitespace-nowrap">
+          <button onClick={() => window.print()} className="btn-outline print:hidden whitespace-nowrap self-start sm:self-auto mb-4 sm:mb-0">
             Print / Save as PDF
           </button>
         )}

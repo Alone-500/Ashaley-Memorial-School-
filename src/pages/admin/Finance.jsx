@@ -12,7 +12,7 @@ export default function Finance() {
     <div>
       <h1 className="text-2xl mb-6">Finance</h1>
 
-      <div className="flex gap-2 mb-6">
+      <div className="flex flex-wrap gap-2 mb-6">
         <button
           onClick={() => setTab('invoices')}
           className={`px-4 py-2 rounded-md font-bold ${tab === 'invoices' ? 'bg-violet text-white' : 'bg-lavender text-violet-deep'}`}

@@ -20,7 +20,7 @@ const CATEGORIES = [
     items: [
       { to: '/admin/sba', label: 'SBA Entry', roles: ['teacher'] },
       { to: '/admin/checklist', label: 'Checklist (Creche/Nursery)', roles: ['teacher'] },
-      { to: '/admin/attendance', label: 'Mark Register', roles: ['teacher'] },
+      { to: '/admin/attendance', label: 'Attendance', roles: ['teacher'] },
       { to: '/admin/approvals', label: 'Pending Approvals', roles: ['principal', 'teacher'] },
       { to: '/admin/timetable', label: 'Timetable', roles: ['principal', 'accountant', 'teacher'] },
       { to: '/admin/academic-terms', label: 'Academic Terms', roles: ['principal'] },

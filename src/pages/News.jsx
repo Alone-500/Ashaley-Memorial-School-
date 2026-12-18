@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import StateMessage from '../components/StateMessage'
+import PhotoZoom from '../components/PhotoZoom'
 
 export default function News() {
   const [posts, setPosts] = useState(null)
@@ -30,9 +31,7 @@ export default function News() {
       <div className="grid gap-6 md:grid-cols-2">
         {posts?.map((post) => (
           <article key={post.id} className="sk-card !p-4 sm:!p-5 overflow-hidden">
-            {post.cover_image_url && (
-              <img src={post.cover_image_url} alt="" className="mb-5 w-full aspect-video object-cover rounded-2xl" />
-            )}
+            {post.cover_image_url && <PhotoZoom src={post.cover_image_url} alt={post.title} className="mb-5" />}
             <p className="font-manrope font-extrabold text-[10px] uppercase tracking-[.16em] text-sk-mid mb-2 mt-0">
               {new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
             </p>

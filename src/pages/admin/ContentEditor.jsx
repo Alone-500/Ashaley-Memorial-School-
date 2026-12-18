@@ -113,6 +113,18 @@ async function uploadPhoto(file) {
   return data.publicUrl
 }
 
+// Best-effort cleanup: removes a photo from the media bucket given its public URL, so replaced or
+// deleted event photos don't quietly fill the 1GB storage quota. Failure is ignored on purpose.
+async function removeStoredPhoto(url) {
+  if (!url) return
+  const marker = '/media/'
+  const i = url.indexOf(marker)
+  if (i === -1) return
+  try {
+    await supabase.storage.from('media').remove([decodeURIComponent(url.slice(i + marker.length).split('?')[0])])
+  } catch { /* ignore */ }
+}
+
 // ---------- News ----------
 function NewsEditor() {
   const [posts, setPosts] = useState(null)
@@ -174,7 +186,7 @@ function NewsEditor() {
           <input type="file" accept="image/*" onChange={handleFile} disabled={uploading} />
           {uploading && <p className="text-violet-deep font-bold mt-1">Uploading…</p>}
           {form.cover_image_url && (
-            <img src={form.cover_image_url} alt="" className="mt-2 w-32 aspect-video object-cover rounded-md border-2 border-violet" />
+            <img src={form.cover_image_url} alt="" className="block mt-2 max-w-full max-h-40 w-auto h-auto rounded-md border-2 border-violet" />
           )}
         </label>
         {error && <p className="text-red-700 font-bold">{error}</p>}
@@ -196,28 +208,83 @@ function NewsEditor() {
 }
 
 // ---------- Events ----------
+const EMPTY_EVENT = { title: '', description: '', event_date: '', location: '', image_url: '' }
+
 function EventsEditor() {
   const [events, setEvents] = useState(null)
-  const [form, setForm] = useState({ title: '', description: '', event_date: '', location: '' })
+  const [form, setForm] = useState(EMPTY_EVENT)
+  const [uploading, setUploading] = useState(false)
+  const [busyId, setBusyId] = useState(null)
   const [error, setError] = useState('')
+  const [listError, setListError] = useState('')
 
   function load() {
     supabase.from('events').select('*').order('event_date').then(({ data }) => setEvents(data || []))
   }
   useEffect(load, [])
 
+  async function handleFormFile(e) {
+    const file = e.target.files[0]
+    if (!file) return
+    setUploading(true)
+    setError('')
+    try {
+      const url = await uploadPhoto(file)
+      if (form.image_url) removeStoredPhoto(form.image_url)
+      setForm((f) => ({ ...f, image_url: url }))
+    } catch (err) {
+      setError(`Photo upload failed: ${err.message}`)
+    }
+    setUploading(false)
+    e.target.value = ''
+  }
+
+  function clearFormPhoto() {
+    removeStoredPhoto(form.image_url)
+    setForm((f) => ({ ...f, image_url: '' }))
+  }
+
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
-    const { error } = await supabase.from('events').insert(form)
+    // No photo = NULL, so the public site shows no image area at all
+    const { error } = await supabase.from('events').insert({ ...form, image_url: form.image_url || null })
     if (error) { setError(`Couldn't add event: ${error.message}`); return }
-    setForm({ title: '', description: '', event_date: '', location: '' })
+    setForm(EMPTY_EVENT)
     load()
   }
 
-  async function remove(id) {
+  async function changePhoto(ev, file) {
+    if (!file) return
+    setBusyId(ev.id)
+    setListError('')
+    try {
+      const url = await uploadPhoto(file)
+      const { error } = await supabase.from('events').update({ image_url: url }).eq('id', ev.id)
+      if (error) { removeStoredPhoto(url); throw error }
+      removeStoredPhoto(ev.image_url)
+      load()
+    } catch (err) {
+      setListError(`Couldn't update the photo: ${err.message}`)
+    }
+    setBusyId(null)
+  }
+
+  async function removePhoto(ev) {
+    if (!window.confirm('Remove this photo from the event? The event itself stays.')) return
+    setBusyId(ev.id)
+    setListError('')
+    const { error } = await supabase.from('events').update({ image_url: null }).eq('id', ev.id)
+    if (error) setListError(`Couldn't remove the photo: ${error.message}`)
+    else { removeStoredPhoto(ev.image_url); load() }
+    setBusyId(null)
+  }
+
+  async function remove(ev) {
     if (!window.confirm('Delete this event? This cannot be undone.')) return
-    await supabase.from('events').delete().eq('id', id)
+    const { error } = await supabase.from('events').delete().eq('id', ev.id)
+    if (error) { setListError(`Couldn't delete the event: ${error.message}`); return }
+    removeStoredPhoto(ev.image_url)
     load()
   }
 
@@ -245,20 +312,57 @@ function EventsEditor() {
           <textarea rows={3} className="input" value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })} />
         </label>
+        <div>
+          <span className="block font-bold mb-2">Photo (optional)</span>
+          <p className="text-sm mb-2">
+            Leave this empty and the event shows without a photo. A photo is shown whole, never cropped.
+          </p>
+          <input type="file" accept="image/*" onChange={handleFormFile} disabled={uploading} className="max-w-full" />
+          {uploading && <p className="text-violet-deep font-bold mt-2">Uploading…</p>}
+          {form.image_url && (
+            <div className="mt-3">
+              <img src={form.image_url} alt="Photo preview" className="block max-w-full max-h-64 w-auto h-auto rounded-xl border-2 border-violet" />
+              <button type="button" onClick={clearFormPhoto} className="btn-outline mt-3 !py-2">Remove photo</button>
+            </div>
+          )}
+        </div>
         {error && <p className="text-red-700 font-bold">{error}</p>}
-        <button type="submit" className="btn-solid">Add Event</button>
+        <button type="submit" disabled={uploading} className="btn-solid">Add Event</button>
       </form>
 
       <h2 className="text-xl mb-4">Upcoming Events</h2>
+      {listError && <p className="text-red-700 font-bold mb-3">{listError}</p>}
       {events === null && <p>Loading…</p>}
       <div className="space-y-3">
         {events?.map((ev) => (
-          <div key={ev.id} className="plain-card flex items-center justify-between gap-4">
-            <div>
-              <div className="font-bold">{ev.title}</div>
-              <div className="text-sm text-violet-deep">{ev.event_date}</div>
+          <div key={ev.id} className="plain-card">
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <div className="font-bold">{ev.title}</div>
+                <div className="text-sm text-violet-deep">{ev.event_date}</div>
+              </div>
+              <button onClick={() => remove(ev)} className="btn-outline shrink-0">Delete</button>
             </div>
-            <button onClick={() => remove(ev.id)} className="btn-outline">Delete</button>
+
+            {ev.image_url && (
+              <img src={ev.image_url} alt="" className="block mt-3 max-w-full max-h-40 w-auto h-auto rounded-xl border border-lavender" />
+            )}
+
+            <div className="flex flex-wrap gap-2 mt-3">
+              <label className={`btn-outline !py-2 cursor-pointer ${busyId === ev.id ? 'opacity-60 pointer-events-none' : ''}`}>
+                {busyId === ev.id ? 'Working…' : ev.image_url ? 'Change photo' : 'Add photo'}
+                <input
+                  type="file" accept="image/*" className="hidden"
+                  disabled={busyId === ev.id}
+                  onChange={(e) => { changePhoto(ev, e.target.files[0]); e.target.value = '' }}
+                />
+              </label>
+              {ev.image_url && (
+                <button onClick={() => removePhoto(ev)} disabled={busyId === ev.id} className="btn-outline !py-2">
+                  Remove photo
+                </button>
+              )}
+            </div>
           </div>
         ))}
       </div>
@@ -314,7 +418,7 @@ function GalleryEditor() {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {media?.map((item) => (
           <div key={item.id} className="border-2 border-violet rounded-lg overflow-hidden">
-            <img src={item.media_url} alt="" className="w-full aspect-square object-cover" />
+            <img src={item.media_url} alt="" className="block w-full h-auto" />
             <button onClick={() => remove(item.id)} className="w-full py-2 bg-lavender text-violet-deep font-bold">
               Delete
             </button>

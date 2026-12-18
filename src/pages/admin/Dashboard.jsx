@@ -9,6 +9,7 @@ export default function Dashboard() {
   const [classCount, setClassCount] = useState(null)
   const [pendingAdmissions, setPendingAdmissions] = useState(null)
   const [pendingApprovals, setPendingApprovals] = useState(null)
+  const [pendingAttendance, setPendingAttendance] = useState(null)
   const [finance, setFinance] = useState(null)
   const [myClasses, setMyClasses] = useState([])
 
@@ -27,6 +28,11 @@ export default function Dashboard() {
       supabase.from('classes').select('id, academic_year, class_levels(name)')
         .eq('homeroom_teacher_id', profile.id)
         .then(({ data }) => setMyClasses(data || []))
+    }
+
+    if (profile?.role === 'principal') {
+      supabase.from('attendance_edit_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending')
+        .then(({ count }) => setPendingAttendance(count))
     }
 
     if (profile?.role === 'teacher' || profile?.role === 'principal') {
@@ -70,6 +76,15 @@ export default function Dashboard() {
         </div>
       )}
 
+      {profile?.role === 'principal' && pendingAttendance > 0 && (
+        <div className="plain-card mb-4">
+          <p className="text-base mb-3">
+            <span className="font-bold text-violet-deep">{pendingAttendance}</span> register edit request{pendingAttendance !== 1 ? 's' : ''} waiting for your approval.
+          </p>
+          <Link to="/admin/approvals" className="btn-solid w-full no-underline">Review requests</Link>
+        </div>
+      )}
+
       {(profile?.role === 'principal' || profile?.role === 'accountant') && pendingAdmissions !== null && (
         <div className="plain-card mb-4">
           <p className="text-base">
@@ -92,7 +107,17 @@ export default function Dashboard() {
       )}
 
       {profile?.role === 'teacher' && myClasses.map((c) => (
-        <div key={c.id} className="plain-card mb-4">
+        <div key={c.id}>
+        <div className="plain-card mb-4">
+          <p className="text-base mb-3">
+            <span className="font-bold text-violet-deep">{c.class_levels?.name}</span> · {c.academic_year}
+            {' '}— take your class's attendance register.
+          </p>
+          <Link to="/admin/attendance" className="btn-solid w-full no-underline">
+            Take attendance
+          </Link>
+        </div>
+        <div className="plain-card mb-4">
           <p className="text-base mb-3">
             <span className="font-bold text-violet-deep">{c.class_levels?.name}</span> · {c.academic_year}
             {' '}— forward your class's report cards to the headmaster, or print them.
@@ -101,12 +126,13 @@ export default function Dashboard() {
             Class report cards
           </Link>
         </div>
+        </div>
       ))}
 
       {profile?.role === 'teacher' && (
         <p className="mt-2 text-lg">
           You'll see students and classes assigned to you. Use SBA Entry to record scores and
-          Mark Register for attendance.
+          Attendance to mark your class register.
         </p>
       )}
 
